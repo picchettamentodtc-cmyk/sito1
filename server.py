@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mercurius.Search: pagine del sito e iscrizione alle notifiche.
+"""MercuriuSearch: pagine del sito e iscrizione alle notifiche.
 
 Avvio, dalla cartella del sito:
 
@@ -141,7 +141,7 @@ def _write_rows(rows):
 
 def main():
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"Mercurius.Search su http://localhost:{PORT}/", flush=True)
+    print(f"MercuriuSearch su http://localhost:{PORT}/", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

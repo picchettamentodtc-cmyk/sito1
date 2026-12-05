@@ -9,10 +9,10 @@ const params = new URLSearchParams(location.search);
 const product = getProduct(params.get("id"));
 
 if (!product) {
-  document.title = "Capo non trovato — Mercurius.Search";
+  document.title = "Capo non trovato — MercuriuSearch";
   root.innerHTML = `<div class="empty"><h1>Capo non trovato</h1><p>Questo pezzo non è nella collezione.</p><a class="btn" href="negozio.html">Torna al negozio</a></div>`;
 } else {
-  document.title = `${product.name} — Mercurius.Search`;
+  document.title = `${product.name} — MercuriuSearch`;
   const label = variantLabel(product);
   let size = product.sizes.length === 1 ? product.sizes[0] : "";
   let color = product.colors[0].id;
