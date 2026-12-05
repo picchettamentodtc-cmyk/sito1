@@ -14,6 +14,8 @@ import json
 import os
 import re
 import threading
+import time
+from collections import defaultdict, deque
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,8 +26,13 @@ DATA_FILE = ROOT / "data" / "iscrizioni.json"
 HOST = "0.0.0.0"
 PORT = 8765
 MAX_BODY = 4096
+MAX_SIGNUPS = 5000
+RATE_LIMIT = 5
+RATE_WINDOW_SEC = 60
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 LOCK = threading.Lock()
+RATE_LOCK = threading.Lock()
+RATE_HITS: dict[str, deque] = defaultdict(deque)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -49,6 +56,13 @@ class Handler(SimpleHTTPRequestHandler):
         if path != "/api/iscrizioni":
             self.send_error(404)
             return
+        if not self._same_origin():
+            self._json(403, {"ok": False, "error": "Origine non consentita."})
+            return
+        client = self._client_id()
+        if self._rate_limited(client):
+            self._json(429, {"ok": False, "error": "Troppe richieste. Riprova tra poco."})
+            return
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -65,7 +79,11 @@ class Handler(SimpleHTTPRequestHandler):
         if not EMAIL_RE.match(email) or len(email) > 254:
             self._json(400, {"ok": False, "error": "Inserisci un'email valida."})
             return
-        already = store_signup(email)
+        try:
+            already = store_signup(email)
+        except SignupCapError:
+            self._json(503, {"ok": False, "error": "Iscrizioni temporaneamente chiuse."})
+            return
         if already:
             message = "Questa email è già iscritta. Ti avvisiamo sui nuovi capi e sugli aggiornamenti."
         else:
@@ -81,6 +99,45 @@ class Handler(SimpleHTTPRequestHandler):
         if not rel.parts:
             return False
         return rel.parts[0] in {"data", "mercurius-search"}
+
+    def _request_host(self):
+        host = (self.headers.get("Host") or "").split(",")[0].strip()
+        if not host:
+            return ""
+        return host.split(":")[0].lower()
+
+    def _same_origin(self):
+        """Accetta solo POST dalla stessa origine (Origin o Referer)."""
+        expected = self._request_host()
+        if not expected:
+            return False
+        for header in ("Origin", "Referer"):
+            value = self.headers.get(header)
+            if not value:
+                continue
+            parsed = urlparse(value)
+            hostname = (parsed.hostname or "").lower()
+            if hostname and hostname == expected:
+                return True
+            return False
+        return False
+
+    def _client_id(self):
+        forwarded = self.headers.get("X-Forwarded-For", "")
+        if forwarded:
+            return forwarded.split(",")[0].strip() or self.client_address[0]
+        return self.client_address[0]
+
+    def _rate_limited(self, client_id):
+        now = time.monotonic()
+        with RATE_LOCK:
+            hits = RATE_HITS[client_id]
+            while hits and now - hits[0] > RATE_WINDOW_SEC:
+                hits.popleft()
+            if len(hits) >= RATE_LIMIT:
+                return True
+            hits.append(now)
+            return False
 
     def _email_from(self, raw):
         try:
@@ -108,6 +165,10 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
+class SignupCapError(Exception):
+    """Troppe iscrizioni memorizzate."""
+
+
 def store_signup(email):
     """Salva l'email. Ritorna True se era già presente."""
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -126,6 +187,8 @@ def store_signup(email):
                 row["updatedAt"] = now
                 _write_rows(rows)
                 return True
+        if len(rows) >= MAX_SIGNUPS:
+            raise SignupCapError()
         rows.append({"email": email, "createdAt": now})
         _write_rows(rows)
         return False
@@ -149,6 +212,7 @@ def main():
     except KeyboardInterrupt:
         print("\nServer fermato.", flush=True)
     finally:
+        server.shutdown()
         server.server_close()
 
 

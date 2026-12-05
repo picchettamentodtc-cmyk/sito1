@@ -3,22 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="../" />
-    <title>Valerio Moda — MercuriuSearch</title>
-    <meta name="description" content="Stagione Valerio Moda. Abiti su misura dentro MercuriuSearch." />
+    <title>Carrello — MercuriuSearch</title>
+    <meta name="description" content="Carrello MercuriuSearch." />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://mercury-search.apps.grok.bot/valerio-moda/" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://mercuriusearch.apps.grok.bot/carrello.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MercuriuSearch" />
-    <meta property="og:title" content="Valerio Moda — MercuriuSearch" />
-    <meta property="og:description" content="Stagione Valerio Moda. Abiti su misura dentro MercuriuSearch." />
-    <meta property="og:url" content="https://mercury-search.apps.grok.bot/valerio-moda/" />
+    <meta property="og:title" content="Carrello — MercuriuSearch" />
+    <meta property="og:description" content="Carrello MercuriuSearch." />
+    <meta property="og:url" content="https://mercuriusearch.apps.grok.bot/carrello.html" />
     <meta property="og:locale" content="it_IT" />
-    <meta property="og:image" content="https://mercury-search.apps.grok.bot/assets/logo.png" />
+    <meta property="og:image" content="https://mercuriusearch.apps.grok.bot/assets/logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Valerio Moda — MercuriuSearch" />
-    <meta name="twitter:description" content="Stagione Valerio Moda. Abiti su misura dentro MercuriuSearch." />
+    <meta name="twitter:title" content="Carrello — MercuriuSearch" />
+    <meta name="twitter:description" content="Carrello MercuriuSearch." />
     <link rel="icon" href="assets/logo.png?v=logo" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +30,7 @@
       <div class="topbar">
         <a href="spedizioni/" data-shipping-note>Spedizione gratuita oltre 180 €</a>
         <a href="resi/">Reso entro 14 giorni</a>
-        <p>Stagione Valerio Moda</p>
+        <p>Collezione 06</p>
       </div>
       <div class="header-inner">
         <a class="logo" href="home.html" aria-label="MercuriuSearch — Home">
@@ -87,17 +86,12 @@
       </nav>
     </header>
     <main id="contenuto" class="wrap">
-      <section class="valerio" aria-label="Valerio Moda">
-        <p class="eyebrow">Stagione</p>
-        <h1>Valerio<br />Moda</h1>
-        <p class="lede">Abiti su misura. Taglio sul corpo, stagione a parte: giacca due bottoni, gessato chiaro e spalla senza imbottitura. Si misurano spalla, petto, vita e fondo gamba, poi c’è una prova prima del taglio definitivo. I capi già tagliati non si rendono.</p>
-        <p class="lede"><a href="https://www.instagram.com/abiti_su_misura_" target="_blank" rel="noopener noreferrer">Instagram · abiti_su_misura_</a></p>
-        <ul class="old-list">
-          <li><a href="prodotto.html?id=valerio-abito-nero"><span>Abito Nero</span><span>890 €</span></a></li>
-          <li><a href="prodotto.html?id=valerio-abito-gessato"><span>Abito Gessato</span><span>960 €</span></a></li>
-          <li><a href="prodotto.html?id=valerio-giacca"><span>Giacca Spalla Naturale</span><span>640 €</span></a></li>
-        </ul>
-      </section>
+      <header class="page-head">
+        <p class="eyebrow">Carrello</p>
+        <h1>I tuoi capi</h1>
+        <p class="lede">Controlla taglia, colore e quantità. La spedizione standard è gratuita da 180 €. Il checkout di questo sito è dimostrativo e non addebita nulla.</p>
+      </header>
+      <div id="cart-root"></div>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
@@ -139,7 +133,6 @@
             <li><a href="https://wa.me/393336196356" target="_blank" rel="noopener noreferrer">WhatsApp · +39 333 619 6356</a></li>
             <li><a href="https://www.instagram.com/MercurySearch" target="_blank" rel="noopener noreferrer">Instagram · MercuriuSearch</a></li>
             <li><a href="https://www.instagram.com/MercurySearch.lab" target="_blank" rel="noopener noreferrer">Instagram · MercuriuSearch.lab</a></li>
-            <li><a href="https://www.instagram.com/abiti_su_misura_" target="_blank" rel="noopener noreferrer">Instagram · abiti_su_misura_</a></li>
           </ul>
         </div>
       </div>
@@ -148,6 +141,6 @@
         <p>Checkout dimostrativo: nessun pagamento viene addebitato.</p>
       </div>
     </footer>
-    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/cart.js"></script>
   </body>
 </html>

@@ -1,8 +1,19 @@
 # MercuriuSearch
 
-Negozio statico di abbigliamento. Ingresso, collezione, negozio con filtri, scheda, carrello, checkout dimostrativo, sezioni dedicate, cura e taglie, spedizioni, resi e lookbook.
+Negozio statico di abbigliamento. Il sito pubblicato è in `mercuriusearch/`.
 
-Pagine:
+Ingresso, collezione, negozio con filtri, scheda, carrello, checkout dimostrativo, sezioni dedicate, cura e taglie, spedizioni, resi e lookbook.
+
+## Avvio locale
+
+```bash
+cd mercuriusearch
+python3 server.py
+```
+
+Apri http://localhost:8765/.
+
+## Pagine
 
 - `index.html` — ingresso, sezioni e iscrizione notifiche
 - `home.html` — collezione e pezzi in evidenza
@@ -20,14 +31,20 @@ Pagine:
 
 Categorie in negozio: abbigliamento, Shorts, Calzini, Cappelli, Scarpe, Accessori, Profumi, Vestiti da sposa.
 
+## SEO
+
+- `robots.txt` — Allow `/`, Disallow `/data/` e `/api/`
+- `sitemap.xml` — pagine e schede prodotto
+- meta canonical, description e Open Graph su ogni pagina HTML
+
+URL pubblico: https://mercuriusearch.apps.grok.bot
+
 ## Ampliare il catalogo
 
-1. Aggiungi immagini in `assets/products/`
-2. Aggiungi l’oggetto in `js/products.js` (`products`)
+1. Aggiungi immagini in `mercuriusearch/assets/products/`
+2. Aggiungi l’oggetto in `mercuriusearch/js/products.js` (`products`)
 3. Se è una categoria nuova: inseriscila in `categoryOrder` e in `careNotes`
 4. Opzionale: pagina sezione in una cartella con `index.html` e voce in header/footer
 5. Opzionale: entry board su `index.html` / `home.html` e link nel lookbook
 
 Il checkout non invia ordini e non addebita pagamenti. Per una richiesta vera: `smlbresciani@gmail.com`.
-
-In locale: `python3 server.py` → http://localhost:8765/
