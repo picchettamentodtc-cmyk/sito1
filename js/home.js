@@ -24,7 +24,7 @@ if (avvisiForm && !avvisiForm.dataset.bound) {
   const status = avvisiForm.querySelector("[data-status]");
   const input = avvisiForm.querySelector('input[name="email"]');
   const submit = avvisiForm.querySelector('button[type="submit"]');
-  const storageKey = "mercury-search-avvisi";
+  const storageKey = "mercurius-search-avvisi";
   function setStatus(message, error) {
     status.textContent = message;
     status.classList.toggle("is-error", Boolean(error));

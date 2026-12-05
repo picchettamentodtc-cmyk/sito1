@@ -129,7 +129,7 @@ if (avvisiForm) {
   const status = avvisiForm.querySelector("[data-status]");
   const input = avvisiForm.querySelector('input[name="email"]');
   const submit = avvisiForm.querySelector('button[type="submit"]');
-  const storageKey = "mercury-search-avvisi";
+  const storageKey = "mercurius-search-avvisi";
 
   function remembered() {
     try {

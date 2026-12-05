@@ -1,4 +1,4 @@
-# Mercury Search
+# Mercurius.Search
 
 Negozio statico di abbigliamento. Ingresso, collezione, negozio con filtri, scheda, carrello, checkout dimostrativo, sezioni dedicate, cura e taglie, spedizioni, resi e lookbook.
 
