@@ -2,8 +2,6 @@
 
 Demonstration shop for clothes, perfumes, apparel, and streetwear. The catalog is in-app data. The cart is stored in the browser. Checkout collects shipping details and shows a fake order number. No payment, account, or database.
 
-The existing site at the repository root is unchanged. This app lives in `mercurius-search/`.
-
 ## Run
 
 ```bash
