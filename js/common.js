@@ -33,6 +33,18 @@ function markNav() {
       if (here.pathname.includes("/valerio-moda")) link.setAttribute("aria-current", "page");
       return;
     }
+    if (url.pathname.includes("/accessori")) {
+      if (here.pathname.includes("/accessori")) link.setAttribute("aria-current", "page");
+      return;
+    }
+    if (url.pathname.includes("/scarpe")) {
+      if (here.pathname.includes("/scarpe")) link.setAttribute("aria-current", "page");
+      return;
+    }
+    if (url.pathname.includes("/lookbook")) {
+      if (here.pathname.includes("/lookbook")) link.setAttribute("aria-current", "page");
+      return;
+    }
     const linkFile = url.pathname.split("/").pop() || "index.html";
     if (linkFile !== hereFile) return;
     const linkCat = url.searchParams.get("cat");
@@ -48,6 +60,12 @@ function markNav() {
   }
   if (here.pathname.includes("/resi")) {
     document.querySelectorAll('a[href="resi/"]').forEach((link) => link.setAttribute("aria-current", "page"));
+  }
+  if (here.pathname.includes("/cura")) {
+    document.querySelectorAll('a[href="cura/"]').forEach((link) => link.setAttribute("aria-current", "page"));
+  }
+  if (here.pathname.includes("/spedizioni")) {
+    document.querySelectorAll('a[href="spedizioni/"]').forEach((link) => link.setAttribute("aria-current", "page"));
   }
 }
 

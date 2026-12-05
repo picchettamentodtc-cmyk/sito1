@@ -1,3 +1,12 @@
+import "./common.js";
+import { products } from "./products.js";
+import { productCard } from "./ui.js";
+
+const featured = document.querySelector("#featured");
+if (featured) {
+  featured.innerHTML = products.filter((product) => product.featured).map(productCard).join("");
+}
+
 const root = document.querySelector("[data-carousel]");
 if (root) {
   const track = root.querySelector("[data-track]");
