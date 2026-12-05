@@ -3,7 +3,7 @@ import { LegalDocument } from "@/components/LegalDocument";
 export const metadata = {
   title: "Politica di reso",
   description:
-    "Come rendere un capo MercurySearch: 14 giorni, condizioni e capi esclusi.",
+    "Come rendere un capo MerciusSearch: 14 giorni, condizioni e capi esclusi.",
 };
 
 export default function ReturnsPage() {
@@ -16,7 +16,7 @@ export default function ReturnsPage() {
           updated="5 dicembre 2026"
         >
           <p>
-            Puoi recedere dall’acquisto di un capo MercurySearch entro 14 giorni
+            Puoi recedere dall’acquisto di un capo MerciusSearch entro 14 giorni
             dalla consegna, senza indicare il motivo. Il termine è quello
             previsto per i contratti a distanza.
           </p>

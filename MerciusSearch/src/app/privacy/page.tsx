@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Privacy",
   description:
-    "Come MercurySearch tratta i dati di spedizione e il carrello nel browser.",
+    "Come MerciusSearch tratta i dati di spedizione e il carrello nel browser.",
 };
 
 export default function PrivacyPage() {
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <div className="wrap">
         <LegalDocument eyebrow="Legale" title="Privacy" updated="5 dicembre 2026">
           <p>
-            Titolare del trattamento è MercurySearch. Questa informativa
+            Titolare del trattamento è MerciusSearch. Questa informativa
             descrive i dati usati dal negozio di abbigliamento per carrello,
             checkout dimostrativo e pagine del sito.
           </p>

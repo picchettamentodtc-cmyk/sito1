@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Termini e condizioni",
   description:
-    "Condizioni di vendita di MercurySearch per capi, profumi e checkout dimostrativo.",
+    "Condizioni di vendita di MerciusSearch per capi, profumi e checkout dimostrativo.",
 };
 
 export default function TermsPage() {
@@ -17,7 +17,7 @@ export default function TermsPage() {
           updated="5 dicembre 2026"
         >
           <p>
-            Questi termini regolano l’uso del negozio MercurySearch e l’acquisto
+            Questi termini regolano l’uso del negozio MerciusSearch e l’acquisto
             di abbigliamento, profumi e accessori proposti nel catalogo. I
             prezzi sono in euro e includono l’IVA quando indicati come totali
             di riga.
@@ -46,7 +46,7 @@ export default function TermsPage() {
           <p>
             Non è consentito usare il sito per inviare dati falsi, interferire
             con il funzionamento delle pagine o copiare il catalogo per
-            rivenderlo. I testi e il marchio MercurySearch restano del negozio.
+            rivenderlo. I testi e il marchio MerciusSearch restano del negozio.
           </p>
           <h2>Legge applicabile</h2>
           <p>

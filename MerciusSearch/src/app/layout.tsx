@@ -17,8 +17,8 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "MercurySearch",
-    template: "%s · MercurySearch",
+    default: "MerciusSearch",
+    template: "%s · MerciusSearch",
   },
   description:
     "Shop clothes, perfumes, apparel, and streetwear. A demonstration store with a session cart and checkout.",

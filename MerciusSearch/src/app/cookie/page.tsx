@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Cookie",
   description:
-    "Cookie e memoria locale usati da MercurySearch per carrello e ordine dimostrativo.",
+    "Cookie e memoria locale usati da MerciusSearch per carrello e ordine dimostrativo.",
 };
 
 export default function CookiePage() {
@@ -13,7 +13,7 @@ export default function CookiePage() {
       <div className="wrap">
         <LegalDocument eyebrow="Legale" title="Cookie" updated="5 dicembre 2026">
           <p>
-            MercurySearch non usa cookie di profilazione, pubblicità o
+            MerciusSearch non usa cookie di profilazione, pubblicità o
             statistica di terze parti. Non c’è un banner perché non chiediamo
             consenso per tracciarti.
           </p>
@@ -24,10 +24,10 @@ export default function CookiePage() {
           </p>
           <ul>
             <li>
-              <strong>MercurySearchCart</strong>: capi nel carrello e quantità.
+              <strong>MerciusSearchCart</strong>: capi nel carrello e quantità.
             </li>
             <li>
-              <strong>MercurySearchOrder</strong>: ultimo riepilogo di
+              <strong>MerciusSearchOrder</strong>: ultimo riepilogo di
               spedizione e numero d’ordine dimostrativo.
             </li>
           </ul>
