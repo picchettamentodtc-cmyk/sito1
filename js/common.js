@@ -49,6 +49,12 @@ function markNav() {
   if (here.pathname.includes("/resi")) {
     document.querySelectorAll('a[href="resi/"]').forEach((link) => link.setAttribute("aria-current", "page"));
   }
+  if (here.pathname.includes("/cura")) {
+    document.querySelectorAll('a[href="cura/"]').forEach((link) => link.setAttribute("aria-current", "page"));
+  }
+  if (here.pathname.includes("/spedizioni")) {
+    document.querySelectorAll('a[href="spedizioni/"]').forEach((link) => link.setAttribute("aria-current", "page"));
+  }
 }
 
 function closeMenu() {
