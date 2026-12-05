@@ -78,7 +78,9 @@ class Handler(SimpleHTTPRequestHandler):
             rel = local.relative_to(ROOT)
         except ValueError:
             return True
-        return bool(rel.parts) and rel.parts[0] == "data"
+        if not rel.parts:
+            return False
+        return rel.parts[0] in {"data", "mercurius-search"}
 
     def _email_from(self, raw):
         try:

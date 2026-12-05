@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /data/
+Disallow: /mercurius-search/
+Disallow: /api/
+
+Sitemap: https://mercury-search.apps.grok.bot/sitemap.xml
