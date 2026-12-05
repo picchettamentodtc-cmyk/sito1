@@ -18,7 +18,7 @@ const backdrop = document.querySelector("#filter-backdrop");
 const openButton = document.querySelector("#open-filters");
 const leads = {
   Profumi: "Estratti della casa. Formati da 30, 50 e 100 ml. Note di fumo, tè o aldeide. Il sigillo deve restare integro per un reso.",
-  "Vestiti da sposa": "Abiti minimi per un giorno solo, nel taglio Mercury Search: colonna, linea o volume. Le modifiche escludono il reso.",
+  "Vestiti da sposa": "Abiti minimi per un giorno solo, nel taglio MercuriuSearch: colonna, linea o volume. Le modifiche escludono il reso.",
   "Pellicce vere": "Pellicce vere della casa, senza marchio. Nera lunga, miele al ginocchio, corta al punto vita. Si tengono appese.",
   "Valerio Moda": "Stagione Valerio Moda. Abiti su misura, taglio sul corpo. I capi già tagliati non si rendono.",
 };
@@ -163,7 +163,7 @@ function renderResults() {
         ? leads[state.cats[0]]
         : "Lana, nylon e argento. Filtra per categoria, taglia, colore e prezzo.";
   }
-  document.title = state.q ? `Ricerca “${state.q}” — Mercury Search` : `${title?.textContent || "Negozio"} — Mercury Search`;
+  document.title = state.q ? `Ricerca “${state.q}” — MercuriuSearch` : `${title?.textContent || "Negozio"} — MercuriuSearch`;
   document.querySelector("#result-count").textContent = capoLabel(list.length);
   const apply = document.querySelector("#apply-filters");
   if (apply) apply.textContent = `Mostra ${capoLabel(list.length)}`;

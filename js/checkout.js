@@ -26,9 +26,9 @@ function showOrder(id) {
     return;
   }
   if (heading) heading.textContent = "Ordine confermato";
-  document.title = `Ordine ${order.id} — Mercury Search`;
+  document.title = `Ordine ${order.id} — MercuriuSearch`;
   root.innerHTML = `<section class="confirm">
-    <p class="eyebrow">Mercury Search</p>
+    <p class="eyebrow">MercuriuSearch</p>
     <h2>Grazie, ${escapeHtml(order.customer.nome)}.</h2>
     <p>L'ordine <strong>${escapeHtml(order.id)}</strong> è registrato in questo browser. Nessun pagamento è stato addebitato e nessun dato è stato inviato a un server.</p>
     <div class="summary">
@@ -97,7 +97,7 @@ function renderForm(values, errors) {
       <div class="summary-row"><span>Spedizione</span><span>${money(totals.shipping)}</span></div>
       <div class="summary-row total"><span>Totale</span><span>${formatPrice(totals.total)}</span></div>
       <button class="btn btn-full" type="submit">Conferma ordine</button>
-      <p class="ship-note">Mercury Search non addebita la carta e non invia i dati a un server.</p>
+      <p class="ship-note">MercuriuSearch non addebita la carta e non invia i dati a un server.</p>
     </aside>
   </form>`;
 

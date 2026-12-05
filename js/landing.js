@@ -1,3 +1,12 @@
+import "./common.js";
+import { products } from "./products.js";
+import { productCard } from "./ui.js";
+
+const featured = document.querySelector("#featured");
+if (featured) {
+  featured.innerHTML = products.filter((product) => product.featured).map(productCard).join("");
+}
+
 const root = document.querySelector("[data-carousel]");
 if (root) {
   const track = root.querySelector("[data-track]");
@@ -120,7 +129,7 @@ if (avvisiForm) {
   const status = avvisiForm.querySelector("[data-status]");
   const input = avvisiForm.querySelector('input[name="email"]');
   const submit = avvisiForm.querySelector('button[type="submit"]');
-  const storageKey = "mercury-search-avvisi";
+  const storageKey = "mercuriusearch-avvisi";
 
   function remembered() {
     try {

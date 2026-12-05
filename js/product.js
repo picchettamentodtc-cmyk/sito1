@@ -9,10 +9,10 @@ const params = new URLSearchParams(location.search);
 const product = getProduct(params.get("id"));
 
 if (!product) {
-  document.title = "Capo non trovato — Mercury Search";
+  document.title = "Capo non trovato — MercuriuSearch";
   root.innerHTML = `<div class="empty"><h1>Capo non trovato</h1><p>Questo pezzo non è nella collezione.</p><a class="btn" href="negozio.html">Torna al negozio</a></div>`;
 } else {
-  document.title = `${product.name} — Mercury Search`;
+  document.title = `${product.name} — MercuriuSearch`;
   const label = variantLabel(product);
   let size = product.sizes.length === 1 ? product.sizes[0] : "";
   let color = product.colors[0].id;
@@ -59,7 +59,7 @@ if (!product) {
           </div>
           <button class="btn" type="submit">Aggiungi al carrello</button>
         </div>
-        <p class="ship-note">Spedizione standard gratuita oltre 180 €. Reso entro 14 giorni, alle condizioni della politica. <a href="resi/">Leggi la politica resi</a>.</p>
+        <p class="ship-note">Spedizione standard gratuita oltre 180 €. Reso entro 14 giorni. <a href="cura/">Cura e taglie</a> · <a href="spedizioni/">Spedizioni</a> · <a href="resi/">Resi</a>.</p>
       </form>
       <dl class="specs">${product.details.map((detail) => `<div><dt>Dettaglio</dt><dd>${escapeHtml(detail)}</dd></div>`).join("")}</dl>
     </div>
