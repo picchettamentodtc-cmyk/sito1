@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261205cura" />
+    <link rel="stylesheet" href="styles.css?v=20261205exp2" />
   </head>
   <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -30,6 +30,9 @@
           <a data-nav href="old-school/">Old School</a>
           <a data-nav href="pellicce-vere/">Pellicce vere</a>
           <a data-nav href="valerio-moda/">Valerio Moda</a>
+          <a data-nav href="accessori/">Accessori</a>
+          <a data-nav href="scarpe/">Scarpe</a>
+          <a data-nav href="lookbook/">Lookbook</a>
           <a data-nav href="lab.html">Lab Custom</a>
           <a data-nav href="negozio.html?cat=Profumi">Profumi</a>
           <a data-nav href="negozio.html?cat=Vestiti%20da%20sposa">Sposa</a>
@@ -57,6 +60,9 @@
         <a data-nav href="old-school/">Old School</a>
         <a data-nav href="pellicce-vere/">Pellicce vere</a>
         <a data-nav href="valerio-moda/">Valerio Moda</a>
+        <a data-nav href="accessori/">Accessori</a>
+        <a data-nav href="scarpe/">Scarpe</a>
+        <a data-nav href="lookbook/">Lookbook</a>
         <a data-nav href="lab.html">Lab Custom</a>
         <a data-nav href="negozio.html?cat=Profumi">Profumi</a>
         <a data-nav href="negozio.html?cat=Vestiti%20da%20sposa">Sposa</a>
@@ -108,6 +114,30 @@
           <a class="btn" href="lab.html">Apri Lab Custom</a>
         </div>
       </section>
+      <section class="accessori-entry" id="accessori" aria-label="Accessori">
+        <div class="accessori-entry-inner">
+          <p class="eyebrow">Sezione</p>
+          <h2>Accessori</h2>
+          <p>Cintura, borsa, catena d’argento e guanti. Il metallo spento della casa, senza logo.</p>
+          <a class="btn" href="accessori/">Apri Accessori</a>
+        </div>
+      </section>
+      <section class="scarpe-entry" id="scarpe" aria-label="Scarpe">
+        <div class="scarpe-entry-inner">
+          <p class="eyebrow">Sezione</p>
+          <h2>Scarpe</h2>
+          <p>Sneaker Ombra e Osso. Basse, piatte, senza marchio.</p>
+          <a class="btn" href="scarpe/">Apri Scarpe</a>
+        </div>
+      </section>
+      <section class="lookbook-entry" id="lookbook" aria-label="Lookbook">
+        <div class="lookbook-entry-inner">
+          <p class="eyebrow">Lookbook</p>
+          <h2>Tre look</h2>
+          <p>Strada, underground e sera con pezzi già in negozio.</p>
+          <a class="btn" href="lookbook/">Apri Lookbook</a>
+        </div>
+      </section>
       <div class="pattern-rule" aria-hidden="true"></div>
       <section class="section wrap" id="novita">
         <div class="section-head">
@@ -133,7 +163,7 @@
           <div>
             <p class="eyebrow">Categorie</p>
             <h2>Cerca per tipo</h2>
-            <p class="lede">Ogni tipo in collezione ha un conteggio. Shorts, calzini e cappelli non sono nel drop 06: l’ingresso avvisa quando entrano.</p>
+            <p class="lede">Ogni tipo in collezione ha un conteggio, inclusi Shorts, Calzini e Cappelli.</p>
           </div>
         </div>
         <nav id="category-list" class="cat-list" aria-label="Categorie"></nav>
@@ -152,6 +182,51 @@
           <a href="resi/"><span>Resi</span><span>14 giorni, condizioni</span></a>
         </nav>
       </section>
+<section class="avvisi" id="avvisi" aria-label="Iscrizione alle notifiche">
+      <div class="avvisi-inner">
+        <p class="eyebrow">Notifiche</p>
+        <h2>Nuovi capi e aggiornamenti</h2>
+        <p>Iscriviti per sapere quando entra un capo nuovo e quando il negozio cambia. Una email basta. Gli altri canali sono quelli già del negozio: WhatsApp e i due profili Instagram.</p>
+        <form class="avvisi-form" id="avvisi-form" action="/api/iscrizioni" method="post" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required aria-describedby="avvisi-status" />
+          </label>
+          <button class="btn" type="submit">Iscriviti</button>
+          <p class="avvisi-status" id="avvisi-status" role="status" data-status></p>
+        </form>
+        <ul class="avvisi-channels">
+          <li><a href="mailto:smlbresciani@gmail.com?subject=Iscrizione%20notifiche%20Mercury%20Search&amp;body=Voglio%20ricevere%20le%20notifiche%20sui%20nuovi%20capi%20e%20sugli%20aggiornamenti%20del%20negozio.">Email · smlbresciani@gmail.com</a></li>
+          <li><a href="https://wa.me/393336196356?text=Voglio%20le%20notifiche%20sui%20nuovi%20capi%20e%20sugli%20aggiornamenti%20di%20Mercury%20Search." target="_blank" rel="noopener noreferrer">WhatsApp · +39 333 619 6356</a></li>
+          <li><a href="https://www.instagram.com/MercurySearch" target="_blank" rel="noopener noreferrer">Instagram · Mercury Search</a></li>
+          <li><a href="https://www.instagram.com/MercurySearch.lab" target="_blank" rel="noopener noreferrer">Instagram · MercurySearch.lab</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="voce" id="voce" aria-label="Descrizione streetwear">
+      <div class="voce-inner">
+        <p class="eyebrow">Voce</p>
+        <h2>Streetwear</h2>
+        <p>Stile di abbigliamento casual, globale dagli anni Novanta. Nasce da surf e skate in California e tiene dentro sport e hip hop. I pezzi comodi sono jeans, magliette, cappellini da baseball e sneaker. Chi lo segue cerca marchi ed edizioni limitate. Chi indossa capi costosi viene chiamato hypebeast.</p>
+        <p class="voce-fonte">Fonte: <a href="https://it.wikipedia.org/wiki/Streetwear" target="_blank" rel="noopener noreferrer">Wikipedia, voce «Streetwear»</a>. Testo dell’enciclopedia in licenza CC BY-SA. Consultata il 24 ottobre 2026. Riassunto, non la voce intera.</p>
+      </div>
+    </section>
+    <section class="history" id="history" aria-label="History">
+      <div class="history-inner">
+        <p class="eyebrow">Archivio</p>
+        <h2>History</h2>
+        <h3>Nato</h3>
+        <p>La voce lo riconosce, in genere, come nato dal surf di Los Angeles, tra la fine degli anni Settanta e l’inizio degli Ottanta. Shawn Stussy, designer di tavole, vende magliette con la stessa firma delle sue tavole. Prima dall’auto, poi nei negozi. Le vendite esclusive fissano due basi: magliette ed esclusività.</p>
+        <h3>Evoluto</h3>
+        <p>I primi marchi guardano l’estetica hip hop. Kangol e Adidas entrano nella scena dei primi anni Ottanta. Nel 1984 Nike firma Michael Jordan e, tra la fine del decennio e l’inizio dei Novanta, domina le sneaker da streetwear urbano. Champion, Carhartt e Timberland stanno con la costa est, con rapper come Wu-Tang Clan e Mobb Deep.</p>
+        <p>Dalla metà alla fine degli anni Novanta pesano le squadre: cappellini e giacche dei Los Angeles Raiders e dei Chicago Bulls, maglie oversize. I produttori pubblicano edizioni limitate e usano social media e scarsità come marketing. Con la cultura bling, Burberry, Gucci e Fendi compaiono nei video hip hop. La scarpa più popolare del periodo è la Nike Air Force 1, immortalata in una canzone di Nelly.</p>
+        <p>I direttori delle case discografiche lanciano marchi: Russell Simmons, Def Jam, con Phat Farm; Sean Combs, Bad Boy, con Sean John; Jay-Z e Damon Dash, Roc-a-Fella, con Rocawear. Pochi anni dopo 50 Cent lancia G-Unit e i diritti delle sneaker vanno a Reebok. Nel 2011 Complex nomina Stüssy, Supreme NYC e A Bathing Ape i migliori marchi di streetwear.</p>
+        <h3>Adesso</h3>
+        <p>Nel guardaroba contemporaneo stanno felpe con cappuccio, bomber, gonne in stile tennis, pantaloni sportivi, leggings e scarpe da ginnastica. In parte è un ritorno all’hip hop degli anni Novanta, che già voleva bomber e cappellini da baseball. Sagome rilassate, forme pulite, piccoli abbellimenti, un tono sofisticato. Lo stile pesa sull’alta moda e sulle sfilate. Raf Simons ha un grande impatto, legato ai designer nell’hip hop e nella cultura popolare. Demna Gvasalia, direttore creativo di Vetements e Balenciaga, spinge le chunky sneaker e la felpa oversize.</p>
+        <p>Dalla metà degli anni 2000 cresce la cultura hypebeast: persone che seguono uno stile preciso, sulla moda degli anni Novanta coperta di marchi e loghi.</p>
+        <p class="history-fonte">Fonte: <a href="https://it.wikipedia.org/wiki/Streetwear" target="_blank" rel="noopener noreferrer">Wikipedia, voce «Streetwear»</a>. Testo dell’enciclopedia in licenza CC BY-SA. Consultata il 24 ottobre 2026. Riassunto, non la voce intera.</p>
+      </div>
+    </section>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
@@ -170,6 +245,9 @@
             <li><a href="negozio.html?cat=Profumi">Profumi</a></li>
             <li><a href="negozio.html?cat=Vestiti%20da%20sposa">Vestiti da sposa</a></li>
             <li><a href="negozio.html?cat=Giacche">Giacche</a></li>
+            <li><a href="negozio.html?cat=Shorts">Shorts</a></li>
+            <li><a href="negozio.html?cat=Calzini">Calzini</a></li>
+            <li><a href="negozio.html?cat=Cappelli">Cappelli</a></li>
             <li><a href="carrello.html">Carrello</a></li>
           </ul>
         </div>
