@@ -27,7 +27,7 @@ export function SiteHeader() {
               <path d="M9.5 12.5h13" stroke="#e07a68" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
           </span>
-          <span className={styles.wordmark}>Mercurius Search</span>
+          <span className={styles.wordmark}>MercurySearch</span>
         </Link>
         <nav className={styles.nav} aria-label="Primary">
           <Link href="/catalog" aria-current={catalogCurrent}>

@@ -24,7 +24,7 @@ export type StoredOrder = {
   shipping: ShippingDetails;
 };
 
-const ORDER_KEY = "mercurius-search-order";
+const ORDER_KEY = "MercurySearchOrder";
 
 type OrderSnapshot = {
   ready: boolean;

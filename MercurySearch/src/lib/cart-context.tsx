@@ -3,7 +3,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { getProduct, type Product } from "@/lib/products";
 
-const STORAGE_KEY = "mercurius-search-cart";
+const STORAGE_KEY = "MercurySearchCart";
 
 type CartLine = {
   productId: string;

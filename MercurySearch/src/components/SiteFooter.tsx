@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={`wrap ${styles.inner}`}>
         <div>
-          <p className={styles.brand}>Mercurius Search</p>
+          <p className={styles.brand}>MercurySearch</p>
           <p>Demonstration checkout. No payment is taken.</p>
         </div>
         <nav className={styles.links} aria-label="Footer">

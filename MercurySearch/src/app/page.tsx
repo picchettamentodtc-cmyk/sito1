@@ -33,7 +33,7 @@ export default function Home() {
         <section className={styles.hero}>
           <div className={styles.copy}>
             <p className="eyebrow">Clothes · Perfumes · Apparel · Streetwear</p>
-            <h1>Mercurius Search</h1>
+            <h1>MercurySearch</h1>
             <p className="lede">
               A catalog for what you wear, and what you wear in the air. Search the pieces, keep a
               cart for this browser, and check out without a charge.
