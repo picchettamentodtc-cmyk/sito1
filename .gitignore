@@ -1,0 +1,5 @@
+mercuriusearch/data/iscrizioni.json
+mercuriusearch/data/*.json.tmp
+__pycache__/
+**/__pycache__/
+mercurius-search/
