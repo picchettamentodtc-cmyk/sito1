@@ -37,7 +37,7 @@ Categorie in negozio: abbigliamento, Shorts, Calzini, Cappelli, Scarpe, Accessor
 - `sitemap.xml` — pagine e schede prodotto
 - meta canonical, description e Open Graph su ogni pagina HTML
 
-URL pubblico: https://mercuriusearch.apps.grok.bot
+URL pubblico: https://mercuriusearch.ita.com
 
 ## Ampliare il catalogo
 

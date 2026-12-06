@@ -5,4 +5,4 @@ Disallow: /data/
 Disallow: /mercurius-search/
 Disallow: /api/
 
-Sitemap: https://mercuriusearch.apps.grok.bot/sitemap.xml
+Sitemap: https://mercuriusearch.ita.com/sitemap.xml
