@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-
-Disallow: /data/
-Disallow: /mercurius-search/
-Disallow: /api/
-
-Sitemap: https://mercuriusearch.ita.com/sitemap.xml
