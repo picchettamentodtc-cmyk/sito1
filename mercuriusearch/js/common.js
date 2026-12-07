@@ -67,6 +67,11 @@ function markNav() {
   if (here.pathname.includes("/spedizioni")) {
     document.querySelectorAll('a[href="spedizioni/"]').forEach((link) => link.setAttribute("aria-current", "page"));
   }
+  for (const section of ["privacy", "termini", "cookie"]) {
+    if (here.pathname.includes("/" + section)) {
+      document.querySelectorAll('a[href="' + section + '/"]').forEach((link) => link.setAttribute("aria-current", "page"));
+    }
+  }
 }
 
 function closeMenu() {

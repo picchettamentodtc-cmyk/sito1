@@ -41,6 +41,21 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mercuriusearch.ita.com/privacy/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mercuriusearch.ita.com/termini/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mercuriusearch.ita.com/cookie/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mercuriusearch.ita.com/accessori/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -277,6 +292,16 @@
   </url>
   <url>
     <loc>https://mercuriusearch.ita.com/prodotto.html?id=guanti-neri</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mercuriusearch.ita.com/prodotto.html?id=mercury-wool-overcoat</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mercuriusearch.ita.com/prodotto.html?id=mercury-runner</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

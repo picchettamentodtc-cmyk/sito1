@@ -1,6 +1,6 @@
 # MercuriuSearch
 
-Negozio statico di abbigliamento. Il sito pubblicato è in `mercuriusearch/`.
+Negozio di abbigliamento. Il sito pubblicato è in `mercuriusearch/`. Include il catalogo MercuriuSearch e, dal negozio Next.js di `bb97f31`, le pagine privacy, termini e cookie più i capi Mercury Wool Overcoat e Mercury Runner.
 
 Ingresso, collezione, negozio con filtri, scheda, carrello, checkout dimostrativo, sezioni dedicate, cura e taglie, spedizioni, resi e lookbook.
 
@@ -24,6 +24,9 @@ Apri http://localhost:8765/.
 - `cura/` — guida taglie e cura dei capi
 - `spedizioni/` — tempi, costi e ritiro
 - `resi/` — politica resi
+- `privacy/` — informativa privacy
+- `termini/` — termini e condizioni
+- `cookie/` — cookie e memoria locale
 - `marchio.html` — storia del marchio
 - `lab.html` — Lab Custom
 - `lookbook/` — tre look della collezione

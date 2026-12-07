@@ -583,6 +583,32 @@ export const products = [
     description: "Guanti neri in maglia fitta, senza marchio. Coprono la mano sotto la manica del cappotto senza volume.",
     details: ["Senza logo", "Maglia fitta", "Nero", "Inverno"],
   },
+  {
+    id: "mercury-wool-overcoat",
+    name: "Mercury Wool Overcoat",
+    price: 289,
+    category: "Cappotti",
+    colors: [nero, argento],
+    sizes: ["S", "M", "L", "XL"],
+    image: "assets/products/mercury-wool-overcoat.svg",
+    featured: false,
+    tag: "Dal negozio Next",
+    description: "Cappotto doppiopetto in lana antracite, fodera argento spenta. Arriva dal catalogo del negozio Next.js unito a MercuriuSearch.",
+    details: ["Lana", "Doppiopetto", "Fodera argento", "Vestibilità ampia"],
+  },
+  {
+    id: "mercury-runner",
+    name: "Mercury Runner",
+    price: 135,
+    category: "Scarpe",
+    colors: [osso],
+    sizes: ["39", "40", "41", "42", "43", "44", "45"],
+    image: "assets/products/mercury-runner.svg",
+    featured: false,
+    tag: "Dal negozio Next",
+    description: "Sneaker bassa in pelle color osso, tallone cinabro. Arriva dal catalogo del negozio Next.js unito a MercuriuSearch.",
+    details: ["Pelle", "Profilo basso", "Tallone cinabro", "Suola piatta"],
+  },
 ];
 
 const careNotes = {

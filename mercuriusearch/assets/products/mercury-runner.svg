@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fff5f5"/>
+  <g fill="none" stroke="#c8102e" stroke-opacity="0.12" stroke-width="2">
+    <path d="M0 1100 L900 200"/>
+    <path d="M0 800 L700 0"/>
+  </g>
+  <path d="M180 720 h500 l40 70 H220 z" fill="#e6e0d4"/>
+  <path d="M220 720 c40-120 180-180 280-80 l160 80" fill="#f4efe6" stroke="#161616" stroke-width="8"/>
+  <path d="M620 690 h70 v40 h-70 z" fill="#b8432f"/>
+  <text x="450" y="980" text-anchor="middle" fill="#c8102e" font-family="Arial,sans-serif" font-size="28" letter-spacing="4">MERCURY RUNNER</text>
+</svg>
