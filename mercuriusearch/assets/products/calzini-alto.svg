@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#fff5f5"/>
+  <g fill="none" stroke="#c8102e" stroke-opacity="0.12" stroke-width="2">
+    <path d="M0 1100 L900 200"/>
+    <path d="M0 800 L700 0"/>
+  </g>
+  <g fill="#161616">
+    <path d="M330 280 h100 v520 c0 40 20 70 60 70 h40 v40 h-80 c-70 0-120-55-120-110 z"/>
+    <path d="M470 280 h100 v520 c0 40-20 70-60 70 h-40 v40 h80 c70 0 120-55 120-110 V280 z" opacity="0.85"/>
+  </g>
+  <text x="450" y="980" text-anchor="middle" fill="#c8102e" font-family="Arial,sans-serif" font-size="28" letter-spacing="6">CALZINI ALTO</text>
+</svg>
