@@ -1,0 +1,822 @@
+{
+  "products": [
+    {
+      "id": "cappotto-ombra",
+      "name": "Cappotto Ombra",
+      "price": 680,
+      "category": "Cappotti",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/cappotto-ombra.jpg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Cappotto in lana vergine, spalla caduta e lunghezza al ginocchio. Due bottoni e volume largo: sta aperto sopra la felpa e tiene la piega in città."
+    },
+    {
+      "id": "felpa-mass",
+      "name": "Felpa Bianca",
+      "price": 180,
+      "category": "Felpe",
+      "colors": [
+        "Bianco"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/felpa-mass.jpg",
+      "featured": true,
+      "tag": "Essenziale",
+      "description": "Felpa da uomo senza marchio, in cotone pesante e bianco pieno. Cappuccio, tascone e fondo a costine; il bianco si lava a freddo."
+    },
+    {
+      "id": "camicia-lamina",
+      "name": "Camicia Lamina",
+      "price": 230,
+      "category": "Camicie",
+      "colors": [
+        "Argento"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M"
+      ],
+      "image": "images/products/camicia-lamina.jpg",
+      "featured": false,
+      "tag": "",
+      "description": "Camicia in seta opaca color argento, colletto aperto e bottoni tono su tono. Si porta sulla maglia o chiusa, con la manica morbida. Solo lavaggio a secco."
+    },
+    {
+      "id": "pantalone-asse",
+      "name": "Pantalone Nero",
+      "price": 220,
+      "category": "Pantaloni",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/pantalone-asse.jpg",
+      "featured": false,
+      "tag": "",
+      "description": "Pantalone da uomo senza marchio, nero, gamba dritta e vita regolare. Cade sulla scarpa senza pinces e senza una piega da cerimonia."
+    },
+    {
+      "id": "blazer-quadro",
+      "name": "Giacca Nera",
+      "price": 540,
+      "category": "Giacche",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/blazer-quadro.jpg",
+      "featured": true,
+      "tag": "Icona",
+      "description": "Giacca da uomo senza marchio, nera, spalla strutturata e un bottone. Il rever chiude la linea: sta sulla maglia fine, non su una camicia da cerimonia."
+    },
+    {
+      "id": "tee-modulo",
+      "name": "T-shirt Modulo",
+      "price": 85,
+      "category": "T-shirt",
+      "colors": [
+        "Osso"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/tee-modulo.jpg",
+      "featured": false,
+      "tag": "",
+      "description": "T-shirt boxy in jersey compatto color osso, manica scesa e collo basso. L'orlo è dritto e il collo non si sforma: sta sotto la giacca nera."
+    },
+    {
+      "id": "bomber-velo",
+      "name": "Giacca Cammello",
+      "price": 380,
+      "category": "Giacche",
+      "colors": [
+        "Cammello"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/bomber-velo.jpg",
+      "featured": false,
+      "tag": "",
+      "description": "Giacca da uomo senza marchio, color cammello, rever largo e lunghezza appena sotto il fianco. Scalda il nero del resto del guardaroba senza coprirlo."
+    },
+    {
+      "id": "giacca-vento",
+      "name": "Giacca Vento",
+      "price": 320,
+      "category": "Giacche",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/giacca-vento.jpg",
+      "featured": false,
+      "tag": "Street",
+      "description": "Giacca a vento da strada, senza marchio: nylon nero opaco, interno giallo, cappuccio e banda chiara sulla manica. Il cappuccio entra sotto il cappotto quando piove."
+    },
+    {
+      "id": "giacca-denim",
+      "name": "Giacca Denim",
+      "price": 260,
+      "category": "Giacche",
+      "colors": [
+        "Denim"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/giacca-denim.jpg",
+      "featured": false,
+      "tag": "Street",
+      "description": "Camicia-giacca in denim, senza marchio, con tasche sul petto e manica rimboccata. Il colore è già lavato una volta e resta fermo se la porti aperta."
+    },
+    {
+      "id": "giacca-trapunta",
+      "name": "Giacca Trapunta",
+      "price": 290,
+      "category": "Giacche",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/giacca-trapunta.jpg",
+      "featured": true,
+      "tag": "Street",
+      "description": "Bomber trapuntato nero, senza marchio, zip a vista e volume corto. Si mette sulla felpa e la lascia visibile sotto l'orlo."
+    },
+    {
+      "id": "felpa-gialla",
+      "name": "Felpa Gialla",
+      "price": 160,
+      "category": "Felpe",
+      "colors": [
+        "Giallo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/felpa-gialla.jpg",
+      "featured": false,
+      "tag": "Street",
+      "description": "Felpa cropped gialla, senza marchio: cappuccio, coulisse e fondo a costine. Il giallo è pieno, non pastello, e la coulisse regola il volume."
+    },
+    {
+      "id": "tee-ossa",
+      "name": "T-shirt Ossa",
+      "price": 75,
+      "category": "T-shirt",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/tee-ossa.jpg",
+      "featured": false,
+      "tag": "Street",
+      "description": "T-shirt nera da strada, senza marchio, con una stampa chiara e piccola sul petto. Taglio corto e spalla scesa, così non esce dal pantalone."
+    },
+    {
+      "id": "dolcevita-nord",
+      "name": "Dolcevita Nord",
+      "price": 190,
+      "category": "Maglie",
+      "colors": [
+        "Argento"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/dolcevita-nord.jpg",
+      "featured": false,
+      "tag": "",
+      "description": "Dolcevita in merino extrafine color argento, collo alto e spalla rilassata. Le costine sono corte e la lana non punge. Lavare a mano."
+    },
+    {
+      "id": "gonna-stecca",
+      "name": "Gonna Stecca",
+      "price": 260,
+      "category": "Gonne",
+      "colors": [
+        "Sabbia"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M"
+      ],
+      "image": "images/products/gonna-stecca.jpg",
+      "featured": false,
+      "tag": "",
+      "description": "Gonna midi color sabbia, vita alta e plissé fitto che torna in piega da solo. Si muove come una maglia e resta alla caviglia."
+    },
+    {
+      "id": "abito-colonna",
+      "name": "Abito Colonna",
+      "price": 490,
+      "category": "Abiti",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/abito-colonna.jpg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Abito colonna in crepe nero, spalline sottili e scollo morbido. Cade alla caviglia senza incollarsi, con una fodera leggera."
+    },
+    {
+      "id": "estratto-ombra",
+      "name": "Estratto Ombra",
+      "price": 148,
+      "category": "Profumi",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "30 ml",
+        "50 ml",
+        "100 ml"
+      ],
+      "image": "images/products/estratto-ombra.svg",
+      "featured": false,
+      "tag": "Novità",
+      "description": "Profumo estratto della casa: pepe in apertura, iris al centro, cedro e fumo che restano. È il nero del guardaroba, in flacone. Il sigillo deve restare integro per un reso."
+    },
+    {
+      "id": "vapore-osso",
+      "name": "Vapore Osso",
+      "price": 118,
+      "category": "Profumi",
+      "colors": [
+        "Osso"
+      ],
+      "sizes": [
+        "30 ml",
+        "50 ml"
+      ],
+      "image": "images/products/vapore-osso.svg",
+      "featured": false,
+      "tag": "",
+      "description": "Profumo leggero di tè, muschio bianco e pelle pulita. Resta vicino al collo e ai polsi, nei formati da borsetta."
+    },
+    {
+      "id": "freddo-argento",
+      "name": "Freddo Argento",
+      "price": 162,
+      "category": "Profumi",
+      "colors": [
+        "Argento"
+      ],
+      "sizes": [
+        "50 ml",
+        "100 ml"
+      ],
+      "image": "images/products/freddo-argento.svg",
+      "featured": false,
+      "tag": "",
+      "description": "Profumo freddo di aldeidi, violetta e ambra grigia. Non è un fiore: è il metallo della casa, come una catena sull'abito nero."
+    },
+    {
+      "id": "abito-velato",
+      "name": "Abito Velato",
+      "price": 2800,
+      "category": "Vestiti da sposa",
+      "colors": [
+        "Avorio"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/abito-velato.svg",
+      "featured": false,
+      "tag": "Sposa",
+      "description": "Abito da sposa in crepe avorio, linea a colonna e spalline sottili, senza ricamo. Il velo si stacca. Dopo orli o spille da prova il reso non è più possibile."
+    },
+    {
+      "id": "abito-linea",
+      "name": "Abito Linea",
+      "price": 2400,
+      "category": "Vestiti da sposa",
+      "colors": [
+        "Avorio"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/abito-linea.svg",
+      "featured": false,
+      "tag": "",
+      "description": "Abito da sposa minimale in mikado leggero: scollo a barca, gonna dritta, nessun strascico. L'avorio è caldo, con fodera in seta."
+    },
+    {
+      "id": "abito-architettura",
+      "name": "Abito Architettura",
+      "price": 3400,
+      "category": "Vestiti da sposa",
+      "colors": [
+        "Avorio"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/abito-architettura.svg",
+      "featured": false,
+      "tag": "",
+      "description": "Abito da sposa con corpetto strutturato e gonna ampia. Il volume è architettonico, il colore resta avorio. La prova si prende in atelier, su appuntamento."
+    },
+    {
+      "id": "pelliccia-nera",
+      "name": "Pelliccia Nera",
+      "price": 1280,
+      "category": "Pellicce vere",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/pelliccia-nera.jpg",
+      "featured": true,
+      "tag": "Pelliccia",
+      "description": "Pelliccia vera della casa, lunga e nera, collo ampio e manica intera. Nessun marchio. Il pelo si tiene appeso, non piegato."
+    },
+    {
+      "id": "pelliccia-miele",
+      "name": "Pelliccia Miele",
+      "price": 1420,
+      "category": "Pellicce vere",
+      "colors": [
+        "Miele"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/pelliccia-miele.jpg",
+      "featured": true,
+      "tag": "Pelliccia",
+      "description": "Pelliccia vera color miele, al ginocchio, con cintura dello stesso pelo. Nessun marchio. Il miele sta sul nero senza diventare un costume."
+    },
+    {
+      "id": "pelliccia-corta",
+      "name": "Pelliccia Corta",
+      "price": 980,
+      "category": "Pellicce vere",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/pelliccia-corta.jpg",
+      "featured": false,
+      "tag": "Pelliccia",
+      "description": "Pelliccia vera corta, nera, taglio al punto vita e collo ampio. Nessun marchio. Sta su un abito colonna o su un pantalone dritto."
+    },
+    {
+      "id": "valerio-abito-nero",
+      "name": "Abito Nero",
+      "price": 890,
+      "category": "Valerio Moda",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "Su misura"
+      ],
+      "image": "images/products/valerio-abito-nero.svg",
+      "featured": true,
+      "tag": "Su misura",
+      "description": "Abito su misura Valerio Moda: giacca due bottoni, pantalone con pince, nero pieno in lana. La misura si prende sul corpo, da spalla a fondo gamba."
+    },
+    {
+      "id": "valerio-abito-gessato",
+      "name": "Abito Gessato",
+      "price": 960,
+      "category": "Valerio Moda",
+      "colors": [
+        "Gessato"
+      ],
+      "sizes": [
+        "Su misura"
+      ],
+      "image": "images/products/valerio-abito-gessato.svg",
+      "featured": true,
+      "tag": "Su misura",
+      "description": "Abito su misura a gessato chiaro, spalla naturale e rever stretto. La riga è contenuta e il pantalone cade dritto."
+    },
+    {
+      "id": "valerio-giacca",
+      "name": "Giacca Spalla Naturale",
+      "price": 640,
+      "category": "Valerio Moda",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "Su misura"
+      ],
+      "image": "images/products/valerio-giacca.svg",
+      "featured": false,
+      "tag": "Su misura",
+      "description": "Giacca su misura, spalla senza imbottitura, un bottone e tasche a filo. È un pezzo solo, da abbinare a un pantalone già tuo."
+    },
+    {
+      "id": "shorts-nero",
+      "name": "Shorts Nero",
+      "price": 120,
+      "category": "Shorts",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/shorts-nero.svg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Shorts da uomo senza marchio, nero, vita elastica e gamba corta. Sta sulla felpa cropped e lascia la scarpa libera."
+    },
+    {
+      "id": "shorts-osso",
+      "name": "Shorts Osso",
+      "price": 120,
+      "category": "Shorts",
+      "colors": [
+        "Osso"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/shorts-osso.svg",
+      "featured": false,
+      "tag": "Novità",
+      "description": "Shorts color osso, senza marchio, tasche laterali e orlo pulito. Il tono chiaro riprende la t-shirt Modulo."
+    },
+    {
+      "id": "calzini-alto",
+      "name": "Calzini Alto",
+      "price": 28,
+      "category": "Calzini",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "35-38",
+        "39-42",
+        "43-46"
+      ],
+      "image": "images/products/calzini-alto.svg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Calzini alti neri, senza marchio, costina fine e punta rinforzata. Restano sotto il pantalone dritto senza scendere."
+    },
+    {
+      "id": "calzini-costina",
+      "name": "Calzini Costina",
+      "price": 24,
+      "category": "Calzini",
+      "colors": [
+        "Osso"
+      ],
+      "sizes": [
+        "35-38",
+        "39-42",
+        "43-46"
+      ],
+      "image": "images/products/calzini-costina.svg",
+      "featured": false,
+      "tag": "Novità",
+      "description": "Calzini medi color osso, costina marcata e tallone chiuso. Un paio di base per la scarda da strada."
+    },
+    {
+      "id": "cappello-lana",
+      "name": "Cappello Lana",
+      "price": 85,
+      "category": "Cappelli",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "Unica"
+      ],
+      "image": "images/products/cappello-lana.svg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Cappello di lana nero, senza marchio, cupola morbida e bordo arrotolato. Copre l’orecchio senza stringere."
+    },
+    {
+      "id": "berretto-nero",
+      "name": "Berretto Nero",
+      "price": 75,
+      "category": "Cappelli",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "Unica"
+      ],
+      "image": "images/products/berretto-nero.svg",
+      "featured": false,
+      "tag": "Novità",
+      "description": "Berretto nero a costa, senza marchio, con una fascia rossa bassa. Sta sulla felpa e sotto il cappuccio della giacca a vento."
+    },
+    {
+      "id": "felpa-nera",
+      "name": "Felpa Nera",
+      "price": 180,
+      "category": "Felpe",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/felpa-nera.svg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Felpa nera senza marchio, cappuccio e tascone. Il nero pieno sta sotto il cappotto e sopra i shorts."
+    },
+    {
+      "id": "giacca-rain",
+      "name": "Giacca Rain",
+      "price": 310,
+      "category": "Giacche",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "images/products/giacca-rain.svg",
+      "featured": false,
+      "tag": "Street",
+      "description": "Giacca antipioggia nera, senza marchio, zip centrale e cappuccio. Il nylon opaco ripete la linea della Giacca Vento."
+    },
+    {
+      "id": "maglia-coste",
+      "name": "Maglia Coste",
+      "price": 160,
+      "category": "Maglie",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/maglia-coste.svg",
+      "featured": false,
+      "tag": "",
+      "description": "Maglia a coste nera, collo alto basso e manica lunga. Le coste tengono il volume senza stringere."
+    },
+    {
+      "id": "sneaker-ombra",
+      "name": "Sneaker Ombra",
+      "price": 240,
+      "category": "Scarpe",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "image": "images/products/sneaker-ombra.svg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Sneaker nera bassa, senza marchio, suola piatta e tomaia opaca. Porta il nero del guardaroba fino a terra."
+    },
+    {
+      "id": "sneaker-osso",
+      "name": "Sneaker Osso",
+      "price": 240,
+      "category": "Scarpe",
+      "colors": [
+        "Osso"
+      ],
+      "sizes": [
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "image": "images/products/sneaker-osso.svg",
+      "featured": false,
+      "tag": "Novità",
+      "description": "Sneaker color osso, senza marchio, profilo basso. Illumina il pantalone nero senza diventare una scarpa sportiva da vetrina."
+    },
+    {
+      "id": "cintura-nero",
+      "name": "Cintura Nero",
+      "price": 95,
+      "category": "Accessori",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "85",
+        "90",
+        "95",
+        "100"
+      ],
+      "image": "images/products/cintura-nero.svg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Cintura nera in pelle, senza marchio, fibbia argento spenta. Chiude il pantalone dritto senza un logo sulla fibbia."
+    },
+    {
+      "id": "borsa-messenger",
+      "name": "Borsa Messenger",
+      "price": 280,
+      "category": "Accessori",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "Unica"
+      ],
+      "image": "images/products/borsa-messenger.svg",
+      "featured": false,
+      "tag": "Novità",
+      "description": "Borsa messenger nera, senza marchio, patta e tracolla. Porta il laptop e il capo ripiegato senza una stampa esterna."
+    },
+    {
+      "id": "catena-argento",
+      "name": "Catena Argento",
+      "price": 190,
+      "category": "Accessori",
+      "colors": [
+        "Argento"
+      ],
+      "sizes": [
+        "Unica"
+      ],
+      "image": "images/products/catena-argento.svg",
+      "featured": true,
+      "tag": "Novità",
+      "description": "Catena d’argento spenta, senza marchio, maglia media. È il metallo della casa: sta sopra la felpa nera e sotto il cappotto."
+    },
+    {
+      "id": "guanti-neri",
+      "name": "Guanti Neri",
+      "price": 78,
+      "category": "Accessori",
+      "colors": [
+        "Nero"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "image": "images/products/guanti-neri.svg",
+      "featured": false,
+      "tag": "",
+      "description": "Guanti neri in maglia fitta, senza marchio. Coprono la mano sotto la manica del cappotto senza volume."
+    }
+  ],
+  "looks": [
+    {
+      "id": "strada",
+      "kicker": "01 · Strada",
+      "title": "Nero su argento",
+      "text": "Giacca Nera, Dolcevita Nord, Pantalone Nero, Sneaker Ombra e Catena Argento.",
+      "image": "images/look.jpg",
+      "productIds": [
+        "blazer-quadro",
+        "dolcevita-nord",
+        "pantalone-asse",
+        "sneaker-ombra",
+        "catena-argento"
+      ]
+    },
+    {
+      "id": "underground",
+      "kicker": "02 · Underground",
+      "title": "Volume e nylon",
+      "text": "Cappotto Ombra, Felpa Nera, Shorts Nero, Berretto Nero e Sneaker Osso.",
+      "image": "images/hero.jpg",
+      "productIds": [
+        "cappotto-ombra",
+        "felpa-nera",
+        "shorts-nero",
+        "berretto-nero",
+        "sneaker-osso"
+      ]
+    },
+    {
+      "id": "sera",
+      "kicker": "03 · Sera",
+      "title": "Colonna e metallo",
+      "text": "Abito Colonna, Cappotto Ombra, Catena Argento e Guanti Neri.",
+      "image": "images/products/cappotto-ombra.jpg",
+      "productIds": [
+        "abito-colonna",
+        "cappotto-ombra",
+        "catena-argento",
+        "guanti-neri"
+      ]
+    }
+  ]
+}
