@@ -31,7 +31,7 @@ data class Catalog(
 ) {
     fun byId(id: String): Product? = products.find { it.id == id }
 
-    val novita: List<Product> = products.filter { it.tag == "Novità" }
+    val novita: List<Product> = products.filter { it.tag == "Novità" || it.tag == "Dal negozio Next" }
 
     companion object {
         val sections = listOf("Shorts", "Calzini", "Cappelli", "Accessori", "Scarpe")
