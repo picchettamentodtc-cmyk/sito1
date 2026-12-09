@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#f4efe6"/>
+  <g fill="none" stroke="#c8102e" stroke-opacity="0.12" stroke-width="2">
+    <path d="M0 1100 L900 200"/>
+    <path d="M0 800 L700 0"/>
+  </g>
+  <path d="M250 430 L330 360 h240 l80 70 v520 H250 z" fill="#2c2824"/>
+  <path d="M450 360 v590" stroke="#b7bcc4" stroke-width="10"/>
+  <text x="450" y="1040" text-anchor="middle" fill="#c8102e" font-family="Arial,sans-serif" font-size="28" letter-spacing="4">WOOL OVERCOAT</text>
+</svg>

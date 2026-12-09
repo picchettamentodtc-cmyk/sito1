@@ -59,7 +59,7 @@ if (!product) {
           </div>
           <button class="btn" type="submit">Aggiungi al carrello</button>
         </div>
-        <p class="ship-note">Spedizione standard gratuita oltre 180 €. Reso entro 14 giorni. <a href="cura/">Cura e taglie</a> · <a href="spedizioni/">Spedizioni</a> · <a href="resi/">Resi</a>.</p>
+        <p class="ship-note">Spedizione standard gratuita oltre 180 €. Reso entro 14 giorni. <a href="cura/">Cura e taglie</a> · <a href="spedizioni/">Spedizioni</a> · <a href="resi/">Resi</a> · <a href="privacy/">Privacy</a> · <a href="termini/">Termini</a> · <a href="cookie/">Cookie</a>.</p>
       </form>
       <dl class="specs">${product.details.map((detail) => `<div><dt>Dettaglio</dt><dd>${escapeHtml(detail)}</dd></div>`).join("")}</dl>
     </div>
