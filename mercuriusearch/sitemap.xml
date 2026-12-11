@@ -71,6 +71,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mercuriusearch.ita.com/strada/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mercuriusearch.ita.com/old-school/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
