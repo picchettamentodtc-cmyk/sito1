@@ -45,10 +45,6 @@ function markNav() {
       if (here.pathname.includes("/lookbook")) link.setAttribute("aria-current", "page");
       return;
     }
-    if (url.pathname.includes("/tony-tattoo-arts")) {
-      if (here.pathname.includes("/tony-tattoo-arts")) link.setAttribute("aria-current", "page");
-      return;
-    }
     const linkFile = url.pathname.split("/").pop() || "index.html";
     if (linkFile !== hereFile) return;
     const linkCat = url.searchParams.get("cat");
@@ -65,9 +61,7 @@ function markNav() {
   if (here.pathname.includes("/resi")) {
     document.querySelectorAll('a[href="resi/"]').forEach((link) => link.setAttribute("aria-current", "page"));
   }
-  if (here.pathname.includes("/cura-tatuaggi")) {
-    document.querySelectorAll('a[href="cura-tatuaggi/"]').forEach((link) => link.setAttribute("aria-current", "page"));
-  } else if (here.pathname.includes("/cura/") || here.pathname.endsWith("/cura")) {
+  if (here.pathname.includes("/cura/") || here.pathname.endsWith("/cura")) {
     document.querySelectorAll('a[href="cura/"]').forEach((link) => link.setAttribute("aria-current", "page"));
   }
   if (here.pathname.includes("/spedizioni")) {

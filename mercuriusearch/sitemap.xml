@@ -31,16 +31,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mercuriusearch.ita.com/tony-tattoo-arts/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mercuriusearch.ita.com/cura-tatuaggi/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mercuriusearch.ita.com/spedizioni/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

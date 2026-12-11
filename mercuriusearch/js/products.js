@@ -31,7 +31,6 @@ export const categoryOrder = [
   "Abiti",
   "Vestiti da sposa",
   "Profumi",
-  "Tony Tattoo Arts",
 ];
 
 /** Aggiungi nuovi pezzi in coda a `products` e, se serve, la categoria in `categoryOrder` + `careNotes`. */
@@ -610,62 +609,6 @@ export const products = [
     description: "Sneaker bassa in pelle color osso, tallone cinabro. Arriva dal catalogo del negozio Next.js unito a MercuriuSearch.",
     details: ["Pelle", "Profilo basso", "Tallone cinabro", "Suola piatta"],
   },
-  {
-    id: "crema-prima-pelle",
-    name: "Crema Prima Pelle",
-    price: 24,
-    category: "Tony Tattoo Arts",
-    colors: [nero],
-    sizes: ["Unica"],
-    image: "assets/products/crema-prima-pelle.svg",
-    featured: false,
-    tag: "Tony Tattoo Arts",
-    description:
-      "Crema di Tony Tattoo Arts per i primi giorni. Velo sottile dopo il lavaggio, quando la pelle è ancora aperta. Due o tre volte al giorno, senza strato spesso e mai sotto la pellicola.",
-    details: ["Tony Tattoo Arts", "Tubo 50 ml", "Dopo il lavaggio", "Pelle aperta"],
-  },
-  {
-    id: "crema-pelle-chiusa",
-    name: "Crema Pelle Chiusa",
-    price: 22,
-    category: "Tony Tattoo Arts",
-    colors: [osso],
-    sizes: ["Unica"],
-    image: "assets/products/crema-pelle-chiusa.svg",
-    featured: false,
-    tag: "Tony Tattoo Arts",
-    description:
-      "Crema di Tony Tattoo Arts per quando la pelle secca e spellisce. Se ne mette poca, finché la desquamazione non è finita. Non si grattano le pellicine.",
-    details: ["Tony Tattoo Arts", "Tubo 50 ml", "Pelle secca", "Desquamazione"],
-  },
-  {
-    id: "crema-sole-nero",
-    name: "Crema Sole Nero",
-    price: 26,
-    category: "Tony Tattoo Arts",
-    colors: [nero],
-    sizes: ["Unica"],
-    image: "assets/products/crema-sole-nero.svg",
-    featured: false,
-    tag: "Tony Tattoo Arts",
-    description:
-      "Crema di Tony Tattoo Arts per il sole, sulla zona già chiusa. Protezione alta ogni volta che la pelle è scoperta: il sole spegne il nero.",
-    details: ["Tony Tattoo Arts", "Tubo 50 ml", "Pelle chiusa", "Protezione alta"],
-  },
-  {
-    id: "crema-notte-studio",
-    name: "Crema Notte Studio",
-    price: 28,
-    category: "Tony Tattoo Arts",
-    colors: [avorio],
-    sizes: ["Unica"],
-    image: "assets/products/crema-notte-studio.svg",
-    featured: false,
-    tag: "Tony Tattoo Arts",
-    description:
-      "Crema di Tony Tattoo Arts per la sera. Strato sottile dopo il lavaggio, a pelle asciutta. Niente piscina, mare e sauna finché la pelle non è chiusa.",
-    details: ["Tony Tattoo Arts", "Tubo 50 ml", "La sera", "Pelle asciutta"],
-  },
 ];
 
 const careNotes = {
@@ -687,7 +630,6 @@ const careNotes = {
   Cappelli: "Lana a mano o a secco. Il berretto si stende in piano, non si appende bagnato.",
   Scarpe: "Pulisci con panno umido. Tieni i lacci allentati quando riposi la forma. Niente lavatrice.",
   Accessori: "Pelle e metallo: panno asciutto. La catena non va a contatto con profumo sul collo appena vaporizzato.",
-  "Tony Tattoo Arts": "Velo sottile, a pelle asciutta. Niente sotto la pellicola. Il tubo aperto non torna in negozio.",
 };
 
 export function careFor(product) {
