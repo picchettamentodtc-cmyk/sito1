@@ -28,7 +28,7 @@ Apri http://localhost:8765/.
 - `termini/` — termini e condizioni
 - `cookie/` — cookie e memoria locale
 - `marchio.html` — storia del marchio
-- `lab.html` — Lab Custom
+- `lab.html` — Custom Lab
 - `lookbook/` — tre look della collezione
 - `old-school/`, `pellicce-vere/`, `valerio-moda/`, `accessori/`, `scarpe/` — sezioni dedicate
 
