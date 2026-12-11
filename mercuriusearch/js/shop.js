@@ -21,6 +21,7 @@ const leads = {
   "Vestiti da sposa": "Abiti minimi per un giorno solo, nel taglio MercuriuSearch: colonna, linea o volume. Le modifiche escludono il reso.",
   "Pellicce vere": "Pellicce vere della casa, senza marchio. Nera lunga, miele al ginocchio, corta al punto vita. Si tengono appese.",
   "Valerio Moda": "Stagione Valerio Moda. Abiti su misura, taglio sul corpo. I capi già tagliati non si rendono.",
+  "Tony Tattoo Arts": "Creme Tony Tattoo Arts per la cura del tatuaggio. Ogni tubo ha nome, uso e prezzo. Il tubo aperto non si rende.",
 };
 
 function clamp(value, min, max) {

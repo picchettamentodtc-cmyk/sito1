@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#f7f4ee"/>
+  <g fill="#161616">
+    <rect x="390" y="280" width="120" height="64"/>
+    <path d="M410 344 h80 v40 h46 v470 h-172 v-470 h46 z"/>
+  </g>
+  <text x="450" y="980" text-anchor="middle" fill="#161616" font-family="Arial,sans-serif" font-size="28" letter-spacing="4">NOTTE STUDIO</text>
+  <text x="450" y="1024" text-anchor="middle" fill="#161616" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">TONY TATTOO ARTS</text>
+</svg>
