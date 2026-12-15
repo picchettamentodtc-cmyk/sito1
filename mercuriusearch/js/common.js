@@ -41,6 +41,10 @@ function markNav() {
       if (here.pathname.includes("/scarpe")) link.setAttribute("aria-current", "page");
       return;
     }
+    if (url.pathname.includes("/profumi")) {
+      if (here.pathname.includes("/profumi")) link.setAttribute("aria-current", "page");
+      return;
+    }
     if (url.pathname.includes("/strada")) {
       if (here.pathname.includes("/strada")) link.setAttribute("aria-current", "page");
       return;

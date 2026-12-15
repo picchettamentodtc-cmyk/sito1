@@ -444,23 +444,34 @@ h1, h2, h3, p { margin: 0; }
 .valerio-entry .eyebrow { color: var(--gold); }
 .valerio-entry p { max-width: 36rem; }
 .valerio-entry .btn { background: transparent; color: var(--bone); border-color: var(--gold); }
-.accessori, .scarpe {
+.accessori, .scarpe, .profumi {
   border: 3px solid var(--bone);
   padding: 1.6rem 1.3rem 1.2rem;
   margin-bottom: 3rem;
   background-color: rgba(255, 255, 255, 0.5);
 }
-.accessori h1, .scarpe h1, .accessori-entry h2, .scarpe-entry h2, .lookbook-entry h2 {
+.accessori h1, .scarpe h1, .profumi h1, .accessori-entry h2, .scarpe-entry h2, .profumi-entry h2, .lookbook-entry h2 {
   font-family: var(--display);
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   line-height: 0.82;
 }
-.accessori h1, .scarpe h1 { font-size: clamp(3rem, 9vw, 6.2rem); }
-.accessori .lede, .scarpe .lede { max-width: 36rem; }
+.accessori h1, .scarpe h1, .profumi h1 { font-size: clamp(3rem, 9vw, 6.2rem); }
+.accessori .lede, .scarpe .lede, .profumi .lede { max-width: 36rem; }
+.profumi h2 {
+  margin-top: 1.8rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.profumi .street-scents { margin-top: 1.5rem; }
+.profumi .street-scent:nth-child(2) { transform: none; }
+.profumi .street-scent img { width: 88px; height: auto; background: transparent; }
+.profumi .wear { max-width: 40rem; margin-top: 1.2rem; }
 .section-cta { margin-top: 1.4rem; }
-.accessori-entry, .scarpe-entry, .lookbook-entry {
+.accessori-entry, .scarpe-entry, .profumi-entry, .lookbook-entry {
   background-color: rgba(255, 255, 255, 0.62);
   color: var(--bone);
   border-top: 2px solid var(--gold);
@@ -468,7 +479,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .scarpe-entry { border-color: var(--bone); }
 .lookbook-entry { border-color: var(--gold); background-image: url("assets/pattern-light.svg?v=norect"); background-size: 140px 140px; }
-.accessori-entry-inner, .scarpe-entry-inner, .lookbook-entry-inner {
+.accessori-entry-inner, .scarpe-entry-inner, .profumi-entry-inner, .lookbook-entry-inner {
   width: min(1440px, calc(100% - 3rem));
   margin: 0 auto;
   padding: 3.2rem 0;
@@ -476,11 +487,12 @@ h1, h2, h3, p { margin: 0; }
   gap: 0.85rem;
   justify-items: start;
 }
-.accessori-entry h2, .scarpe-entry h2, .lookbook-entry h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 12ch; }
-.accessori-entry .eyebrow, .scarpe-entry .eyebrow, .lookbook-entry .eyebrow { color: var(--gold); }
-.accessori-entry p, .scarpe-entry p, .lookbook-entry p { max-width: 36rem; }
+.accessori-entry h2, .scarpe-entry h2, .profumi-entry h2, .lookbook-entry h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 12ch; }
+.accessori-entry .eyebrow, .scarpe-entry .eyebrow, .profumi-entry .eyebrow, .lookbook-entry .eyebrow { color: var(--gold); }
+.accessori-entry p, .scarpe-entry p, .profumi-entry p, .lookbook-entry p { max-width: 36rem; }
 .accessori-entry .btn, .lookbook-entry .btn { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-.scarpe-entry .btn { background: transparent; color: var(--bone); border-color: var(--gold); }
+.scarpe-entry .btn, .profumi-entry .btn { background: transparent; color: var(--bone); border-color: var(--gold); }
+.profumi-entry { border-color: var(--gold); }
 .lookbook-grid { display: grid; gap: 3rem; padding-bottom: 4rem; }
 .lookbook-card {
   display: grid;
@@ -834,7 +846,7 @@ input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
   .landing-shade { background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.88)); }
   .landing-content { padding-left: 1.25rem; padding-right: 1.25rem; padding-bottom: 4.5rem; }
   .landing-legal { left: 1.25rem; right: auto; }
-  .landing-board-inner, .voce-inner, .history-inner, .pellicce-entry-inner, .avvisi-inner, .valerio-entry-inner, .accessori-entry-inner, .scarpe-entry-inner, .lookbook-entry-inner { width: min(1440px, calc(100% - 1.5rem)); }
+  .landing-board-inner, .voce-inner, .history-inner, .pellicce-entry-inner, .avvisi-inner, .valerio-entry-inner, .accessori-entry-inner, .scarpe-entry-inner, .profumi-entry-inner, .lookbook-entry-inner { width: min(1440px, calc(100% - 1.5rem)); }
   .lookbook-card { grid-template-columns: 1fr; }
   .avvisi-form { grid-template-columns: 1fr; }
   .landing-carousel { padding: 1rem 0.75rem; }
