@@ -395,7 +395,7 @@ export const products = [
     category: "Shorts",
     colors: [nero],
     sizes: ["XS", "S", "M", "L", "XL"],
-    image: "assets/products/shorts-nero.svg",
+    image: "assets/products/shorts-nero.jpg",
     featured: true,
     tag: "Novità",
     description: "Shorts da uomo senza marchio, nero, vita elastica e gamba corta. Sta sulla felpa cropped e lascia la scarpa libera.",
