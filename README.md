@@ -30,7 +30,8 @@ Apri http://localhost:8765/.
 - `marchio.html` — storia del marchio
 - `lab.html` — Lab Custom
 - `lookbook/` — tre look della collezione
-- `old-school/`, `pellicce-vere/`, `valerio-moda/`, `accessori/`, `scarpe/` — sezioni dedicate
+- `profumi/` — i tre flaconi della casa
+- `old-school/`, `pellicce-vere/`, `valerio-moda/`, `accessori/`, `scarpe/`, `strada/` — sezioni dedicate
 
 Categorie in negozio: abbigliamento, Shorts, Calzini, Cappelli, Scarpe, Accessori, Profumi, Vestiti da sposa.
 
