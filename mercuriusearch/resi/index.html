@@ -22,8 +22,8 @@
     <link rel="icon" href="assets/logo.png?v=logo" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261215profumi" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700&family=Ruslan+Display&family=Griffy&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261217servizio" />
   </head>
   <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -86,6 +86,12 @@
         <a href="cura/">Cura e taglie</a>
         <a href="spedizioni/">Spedizioni</a>
         <a href="resi/">Resi</a>
+        <a href="rimborsi/">Rimborsi</a>
+        <a href="fatture/">Fatture</a>
+        <a href="ordini/">Ordini</a>
+        <a href="garanzia/">Garanzia</a>
+        <a href="pagamenti/">Pagamenti</a>
+        <a href="assistenza/">Assistenza</a>
         <a href="privacy/">Privacy</a>
         <a href="termini/">Termini</a>
         <a href="cookie/">Cookie</a>
@@ -116,15 +122,15 @@
         <section>
           <h2>Come iniziare</h2>
           <ol>
-            <li>Scrivi a <a href="mailto:smlbresciani@gmail.com">smlbresciani@gmail.com</a> con numero ordine, nome del capo e motivo.</li>
-            <li>Ricevi l'indirizzo di rientro e il codice di autorizzazione.</li>
+            <li>Compila il <a href="#modulo">modulo</a> con numero ordine ed email. Il codice di autorizzazione compare subito.</li>
+            <li>L'indirizzo di rientro arriva dal negozio su <a href="mailto:smlbresciani@gmail.com">email</a> o <a href="https://wa.me/393336196356" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</li>
             <li>Spedisci il pacco tracciato. Il costo del reso è a carico di chi acquista, salvo errore nostro o capo difettoso.</li>
           </ol>
         </section>
         <section>
           <h2>Rimborso</h2>
           <p>Il rimborso usa lo stesso metodo di pagamento, entro 14 giorni dal ricevimento e dal controllo del reso. Se il capo non rispetta le condizioni, te lo rispediamo e il rimborso non parte.</p>
-          <p>Il checkout di questo sito è dimostrativo: non c'è un addebito da stornare. L'ordine resta solo nel browser.</p>
+          <p>La carta, su questo sito, non viene addebitata: non c'è uno storno da mandare al circuito. Contrassegno e bonifico tornano sull'IBAN indicato nel modulo. Lo stato sta in <a href="rimborsi/">Rimborsi</a>.</p>
         </section>
         <section>
           <h2>Eccezioni</h2>
@@ -137,6 +143,37 @@
           </ul>
         </section>
       </div>
+
+      <section class="policy" id="modulo">
+        <h2>Modulo di recesso</h2>
+        <p>Numero ordine e email del checkout. Il negozio registra la richiesta e assegna un codice di autorizzazione. Il recesso vale 14 giorni. Un difetto si può segnalare entro 24 mesi.</p>
+        <form id="reso-cerca" class="form-grid" novalidate>
+          <label class="field"><span>Numero ordine</span><input name="ordine" required placeholder="MS-12345" /></label>
+          <label class="field"><span>Email dell'ordine</span><input name="email" type="email" required /></label>
+          <button class="btn field-wide" type="submit">Mostra i capi</button>
+        </form>
+        <form id="reso-form" class="form-grid" hidden novalidate>
+          <div id="reso-capi" class="field-wide"></div>
+          <label class="field field-wide"><span>Motivo</span>
+            <select name="motivo">
+              <option value="cambio">Cambio idea</option>
+              <option value="taglia">Taglia</option>
+              <option value="colore">Colore</option>
+              <option value="difetto">Difetto</option>
+              <option value="errato">Articolo errato</option>
+              <option value="altro">Altro</option>
+            </select>
+          </label>
+          <label class="field field-wide"><span>Note</span><input name="note" maxlength="240" /></label>
+          <label class="choice field-wide"><input type="checkbox" name="sigillo" /><span><strong>Profumo con sigillo chiuso</strong><small>Obbligatorio se il reso è un profumo e non è un difetto.</small></span></label>
+          <label class="choice field-wide"><input type="checkbox" name="modificato" /><span><strong>Abito da sposa già modificato</strong><small>Se è spuntato, il recesso non vale. Resta la garanzia sul difetto.</small></span></label>
+          <div id="reso-iban" class="field-wide">
+            <label class="field"><span>IBAN per il rimborso</span><input name="iban" placeholder="IT…" autocomplete="off" /></label>
+          </div>
+          <button class="btn" type="submit">Registra il reso</button>
+        </form>
+        <div id="reso-result" class="service-result" role="status"></div>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
@@ -170,6 +207,12 @@
             <li><a href="cura/">Cura e taglie</a></li>
             <li><a href="spedizioni/">Spedizioni</a></li>
             <li><a href="resi/">Resi</a></li>
+            <li><a href="rimborsi/">Rimborsi</a></li>
+            <li><a href="fatture/">Fatture</a></li>
+            <li><a href="ordini/">Ordini</a></li>
+            <li><a href="garanzia/">Garanzia</a></li>
+            <li><a href="pagamenti/">Pagamenti</a></li>
+            <li><a href="assistenza/">Assistenza</a></li>
             <li><a href="privacy/">Privacy</a></li>
             <li><a href="termini/">Termini</a></li>
             <li><a href="cookie/">Cookie</a></li>
@@ -189,6 +232,6 @@
         <p>Checkout dimostrativo: nessun pagamento viene addebitato.</p>
       </div>
     </footer>
-    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/service.js"></script>
   </body>
 </html>

@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Ruslan Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/ruslan-display.ttf") format("truetype");
+}
+
 :root {
   --bone: #c8102e;
   --bone-2: #fff5f5;
@@ -1203,4 +1211,179 @@ input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
   .landing-shade {
     background: linear-gradient(180deg, transparent 0 42%, #0c0c0c 42.3%);
   }
+}
+
+/* Muro di mattoni di cemento dietro tutto. Le scritte stanno su nero. */
+html {
+  background: #8d8d8a url("assets/mattoni-cemento.jpg") center / cover no-repeat fixed;
+}
+body { color: #f3f0e6; }
+body::after {
+  background-color: #8d8d8a;
+  background-image: url("assets/mattoni-cemento.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body::before { display: none; }
+
+.site-header,
+.topbar,
+.mobile-nav,
+.header-inner,
+.landing,
+.landing-board,
+.landing-carousel,
+.hero,
+.hero-title,
+.hero-copy,
+.valerio-entry,
+.pellicce-entry,
+.lab-entry,
+.lab-hero,
+.accessori-entry,
+.scarpe-entry,
+.profumi-entry,
+.lookbook-entry,
+.street-tease,
+.street,
+.street-hero,
+.street-block,
+.matter-desk,
+.matter-asphalt,
+.matter-ground,
+.avvisi,
+.voce,
+.history,
+.section,
+.site-footer,
+.old-school,
+.pellicce,
+.valerio,
+.accessori,
+.scarpe,
+.profumi,
+.page-head,
+.pattern-rule,
+.look,
+.product-info,
+.policy,
+.summary,
+.confirm,
+.cart-drawer,
+.filters,
+.card,
+.card-info,
+.card-row,
+main {
+  background-color: transparent;
+  background-image: none;
+}
+.landing-shade,
+.landing-pattern { opacity: 0; }
+.site-header { backdrop-filter: none; border-bottom-color: transparent; }
+.site-footer { border-top-color: transparent; }
+
+h1, h2, h3, h4,
+p, li, dt, dd, th, td,
+label, legend,
+.eyebrow, .lede, .logo-text, .footer-logo,
+.main-nav a, .mobile-nav a, .topbar a, .topbar p,
+.landing-kicker, .landing-tag, .landing-legal, .landing-contacts a,
+.btn, .btn-ghost, .btn-small, .btn-full, .text-link,
+.price, .product-price, .card-sub, .cart-word, .cart-count,
+.landing-slide-label, .landing-carousel-count,
+input, select, textarea, .size-pick, .size-btn, .color-btn {
+  background-color: #000;
+  color: #f3f0e6;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+h1, h2, h3, h4, p, .lede, .eyebrow, .landing-kicker, .landing-tag, .landing-legal {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.06em 0.28em;
+}
+.hero h1 em, .landing-kicker, .hero .eyebrow { color: #d6ff3c; background-color: #000; }
+.landing .btn, .hero .btn, .hero .btn-ghost, .avvisi-form .btn, .landing-board .btn {
+  background: #000;
+  color: #f3f0e6;
+  border-color: #f3f0e6;
+}
+.landing .btn:hover, .hero .btn:hover, .hero .btn-ghost:hover {
+  background: #f3f0e6;
+  color: #000;
+  border-color: #f3f0e6;
+}
+.cart-count { border-radius: 0; }
+select, option { background: #000; color: #f3f0e6; }
+input::placeholder { color: #b7b3a8; }
+
+/* Scritte delle sezioni: il taglio più vicino a un segno tribale. */
+h1, h2, h3,
+.landing h1,
+.hero h1,
+.landing-board h2,
+.landing-cats a,
+.section-head h2,
+.page-head h1,
+.service-list a,
+.cat-list a,
+.old-list a,
+.valerio-entry h2,
+.pellicce-entry h2,
+.lab-entry h2,
+.lab-hero h1,
+.accessori-entry h2,
+.scarpe-entry h2,
+.profumi-entry h2,
+.lookbook-entry h2,
+.street-tease h2,
+.avvisi h2,
+.voce h2,
+.history h2,
+.look h2,
+.story h2,
+.product-info h1,
+.confirm h2 {
+  font-family: "Ruslan Display", Griffy, serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.doc-sheet {
+  border: 1px solid #f3f0e6;
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.doc-sheet table { width: 100%; border-collapse: collapse; }
+.doc-sheet th, .doc-sheet td {
+  text-align: left;
+  padding: 0.35rem 0.2rem;
+  border-bottom: 1px solid #333;
+}
+.service-result { margin: 1rem 0 2rem; }
+.order-list { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+.order-list button {
+  background: #000;
+  color: #f3f0e6;
+  border: 1px solid #f3f0e6;
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+}
+.choice input[type="number"] {
+  width: 4rem;
+  margin-left: auto;
+  background: #000;
+  color: #f3f0e6;
+  border: 1px solid #f3f0e6;
+}
+@media print {
+  .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
+  .doc-sheet, .doc-sheet * { background: #fff !important; color: #000 !important; }
 }
