@@ -49,7 +49,7 @@ if (!product) {
                 `<button type="button" class="size-btn${item === size ? " is-selected" : ""}" data-size="${escapeHtml(item)}" aria-checked="${item === size ? "true" : "false"}">${escapeHtml(item)}</button>`
             )
             .join("")}</div>
-          <p class="field-error" id="size-error" hidden>Seleziona una ${label === "Formato" ? "formato" : "taglia"}.</p>
+          <p class="field-error" id="size-error" hidden>Seleziona ${label === "Formato" ? "un formato" : "una taglia"}.</p>
         </fieldset>
         <div class="buy-row">
           <div class="qty">
@@ -59,7 +59,7 @@ if (!product) {
           </div>
           <button class="btn" type="submit">Aggiungi al carrello</button>
         </div>
-        <p class="ship-note">Spedizione standard gratuita oltre 180 €. Reso entro 14 giorni. <a href="cura/">Cura e taglie</a> · <a href="spedizioni/">Spedizioni</a> · <a href="resi/">Resi</a> · <a href="privacy/">Privacy</a> · <a href="termini/">Termini</a> · <a href="cookie/">Cookie</a>.</p>
+        <p class="ship-note">Spedizione standard gratuita oltre 180 €. Reso entro 14 giorni. <a href="cura/">Cura e taglie</a> · <a href="spedizioni/">Spedizioni</a> · <a href="resi/">Resi</a>.</p>
       </form>
       <dl class="specs">${product.details.map((detail) => `<div><dt>Dettaglio</dt><dd>${escapeHtml(detail)}</dd></div>`).join("")}</dl>
     </div>
