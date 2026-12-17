@@ -22,15 +22,16 @@ function readOrder() {
 function showOrder(id) {
   const order = readOrder();
   if (!order || order.id !== id) {
-    root.innerHTML = `<div class="empty"><h2>Ordine non disponibile</h2><p>Il riepilogo resta solo in questa sessione del browser.</p><a class="btn" href="negozio.html">Torna al negozio</a></div>`;
+    root.innerHTML = `<div class="empty"><h2>Ordine non disponibile</h2><p>Apri Ordini con il numero e l'email usati al checkout.</p><a class="btn" href="ordini/">Vai agli ordini</a></div>`;
     return;
   }
-  if (heading) heading.textContent = "Ordine confermato";
+  if (heading) heading.textContent = "Ordine registrato";
   document.title = `Ordine ${order.id} — MercuriuSearch`;
+  const invoiceLabel = order.invoice?.tipo === "fattura" ? "Fattura richiesta" : "Ricevuta d'ordine";
   root.innerHTML = `<section class="confirm">
     <p class="eyebrow">MercuriuSearch</p>
     <h2>Grazie, ${escapeHtml(order.customer.nome)}.</h2>
-    <p>L'ordine <strong>${escapeHtml(order.id)}</strong> è registrato in questo browser. Nessun pagamento è stato addebitato e nessun dato è stato inviato a un server.</p>
+    <p>L'ordine <strong>${escapeHtml(order.id)}</strong> è registrato sul negozio. Nessun pagamento è stato addebitato e nessun corriere è partito.</p>
     <div class="summary">
       ${order.lines
         .map(
@@ -41,7 +42,9 @@ function showOrder(id) {
       <div class="summary-row"><span>Spedizione</span><span>${money(order.shipping)}</span></div>
       <div class="summary-row total"><span>Totale</span><span>${formatPrice(order.total)}</span></div>
       <p class="ship-note">${escapeHtml(order.customer.indirizzo)}, ${escapeHtml(order.customer.cap)} ${escapeHtml(order.customer.citta)} (${escapeHtml(order.customer.provincia)})</p>
+      <p class="ship-note">${escapeHtml(order.paymentLabel || order.paymentMethod)} · ${escapeHtml(invoiceLabel)}</p>
     </div>
+    <p class="ship-note"><a href="fatture/?ordine=${encodeURIComponent(order.id)}">Stampa il documento</a> · <a href="ordini/?ordine=${encodeURIComponent(order.id)}">Stato ordine</a> · <a href="resi/#modulo">Reso</a> · <a href="rimborsi/">Rimborso</a></p>
     <a class="btn" href="negozio.html">Continua nel negozio</a>
   </section>`;
 }
@@ -63,7 +66,7 @@ function renderForm(values, errors) {
   const standard = shippingCost(totals.subtotal, "standard");
   root.innerHTML = `<form id="checkout-form" class="checkout-layout" novalidate>
     <div>
-      ${Object.keys(errors).length ? `<p class="form-error" role="alert">Controlla i campi evidenziati.</p>` : ""}
+      ${Object.keys(errors).length ? `<p class="form-error" role="alert">${escapeHtml(errors.form || "Controlla i campi evidenziati.")}</p>` : ""}
       <div class="form-grid">
         ${field("nome", "Nome", values.nome, errors.nome)}
         ${field("cognome", "Cognome", values.cognome, errors.cognome)}
@@ -82,13 +85,37 @@ function renderForm(values, errors) {
       </fieldset>
       <fieldset class="buy-group">
         <legend>Pagamento</legend>
-        <label class="choice"><input type="radio" name="pagamento" value="contrassegno" ${values.pagamento !== "carta" ? "checked" : ""} /><span><strong>Contrassegno</strong><small>Paghi alla consegna. In questa demo non c'è addebito.</small></span></label>
-        <label class="choice"><input type="radio" name="pagamento" value="carta" ${values.pagamento === "carta" ? "checked" : ""} /><span><strong>Carta</strong><small>Simulata. Il numero non viene salvato.</small></span></label>
+        <label class="choice"><input type="radio" name="pagamento" value="contrassegno" ${values.pagamento === "contrassegno" ? "checked" : ""} /><span><strong>Contrassegno</strong><small>Paghi alla consegna. Qui non parte un corriere.</small></span></label>
+        <label class="choice"><input type="radio" name="pagamento" value="bonifico" ${values.pagamento === "bonifico" ? "checked" : ""} /><span><strong>Bonifico</strong><small>Gli estremi si chiedono a smlbresciani@gmail.com con il numero ordine. Nessun IBAN è pubblicato sul sito.</small></span></label>
+        <label class="choice"><input type="radio" name="pagamento" value="carta" ${values.pagamento === "carta" ? "checked" : ""} /><span><strong>Carta</strong><small>Simulata. Si tengono solo le ultime 4 cifre. Nessun addebito.</small></span></label>
         <div id="card-fields" class="form-grid" ${values.pagamento === "carta" ? "" : "hidden"}>
           ${field("carta", "Numero carta", values.carta, errors.carta, "field-wide")}
           ${field("scadenza", "Scadenza MM/AA", values.scadenza, errors.scadenza)}
           ${field("cvc", "CVC", values.cvc, errors.cvc)}
         </div>
+      </fieldset>
+      <fieldset class="buy-group">
+        <legend>Documento</legend>
+        <label class="choice"><input type="checkbox" name="fattura" ${values.fattura ? "checked" : ""} /><span><strong>Voglio la fattura</strong><small>Senza questa scelta resta la ricevuta d'ordine, stampabile dopo.</small></span></label>
+        <div id="invoice-fields" class="form-grid" ${values.fattura ? "" : "hidden"}>
+          ${field("ragione", "Ragione sociale", values.ragione, errors.ragione, "field-wide")}
+          ${field("cf", "Codice fiscale", values.cf, errors.cf)}
+          ${field("piva", "Partita IVA", values.piva, errors.piva)}
+          ${field("sdi", "Codice SDI", values.sdi, errors.sdi)}
+          ${field("pec", "PEC", values.pec, errors.pec)}
+        </div>
+        <label class="choice"><input type="checkbox" name="fatturazione" ${values.fatturazione ? "checked" : ""} /><span><strong>Indirizzo di fatturazione diverso</strong><small>Se non lo spunti, vale l'indirizzo di spedizione.</small></span></label>
+        <div id="bill-fields" class="form-grid" ${values.fatturazione ? "" : "hidden"}>
+          ${field("bill_indirizzo", "Indirizzo fattura", values.bill_indirizzo, errors.bill_indirizzo, "field-wide")}
+          ${field("bill_cap", "CAP", values.bill_cap, errors.bill_cap)}
+          ${field("bill_citta", "Città", values.bill_citta, errors.bill_citta)}
+          ${field("bill_provincia", "Provincia", values.bill_provincia, errors.bill_provincia)}
+        </div>
+      </fieldset>
+      <fieldset class="buy-group">
+        <legend>Consensi</legend>
+        <label class="choice"><input type="checkbox" name="termini" ${values.termini ? "checked" : ""} /><span><strong>Accetto i termini di vendita</strong><small><a href="termini/">Termini</a>, <a href="resi/">recesso 14 giorni</a>, <a href="garanzia/">garanzia</a>.</small></span>${errors.termini ? `<small class="field-error">${escapeHtml(errors.termini)}</small>` : ""}</label>
+        <label class="choice"><input type="checkbox" name="privacy" ${values.privacy ? "checked" : ""} /><span><strong>Ho letto la privacy</strong><small>L'ordine, la fattura e un eventuale reso restano sul negozio. <a href="privacy/">Privacy</a>.</small></span>${errors.privacy ? `<small class="field-error">${escapeHtml(errors.privacy)}</small>` : ""}</label>
       </fieldset>
     </div>
     <aside class="summary">
@@ -97,36 +124,40 @@ function renderForm(values, errors) {
       <div class="summary-row"><span>Spedizione</span><span>${money(totals.shipping)}</span></div>
       <div class="summary-row total"><span>Totale</span><span>${formatPrice(totals.total)}</span></div>
       <button class="btn btn-full" type="submit">Conferma ordine</button>
-      <p class="ship-note">MercuriuSearch non addebita la carta e non invia i dati a un server.</p>
+      <p class="ship-note">La carta non viene addebitata. L'ordine si registra sul negozio: resi, rimborsi e fatture usano questo numero.</p>
     </aside>
   </form>`;
 
   const form = root.querySelector("#checkout-form");
-  const syncPay = () => {
-    const card = form.querySelector("input[name=pagamento]:checked")?.value === "carta";
-    form.querySelector("#card-fields").hidden = !card;
+  const sync = () => {
+    const data = valuesFrom(form);
+    form.querySelector("#card-fields").hidden = data.pagamento !== "carta";
+    form.querySelector("#invoice-fields").hidden = !data.fattura;
+    form.querySelector("#bill-fields").hidden = !data.fatturazione;
   };
-  form.querySelectorAll("input[name=pagamento], input[name=spedizione]").forEach((input) => {
+  form.querySelectorAll("input[name=pagamento], input[name=spedizione], input[name=fattura], input[name=fatturazione]").forEach((input) => {
     input.addEventListener("change", () => {
-      if (input.name === "pagamento") syncPay();
       if (input.name === "spedizione") {
-        const next = { ...valuesFrom(form), spedizione: input.value };
-        renderForm(next, errors);
+        renderForm(valuesFrom(form), errors);
+        return;
       }
+      sync();
     });
   });
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const next = valuesFrom(form);
     const problems = validate(next);
     if (Object.keys(problems).length) {
       renderForm(next, problems);
-      root.querySelector("[aria-invalid='true']")?.focus();
+      root.querySelector("[aria-invalid='true'], .field-error")?.closest("label")?.querySelector("input")?.focus();
       return;
     }
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
     const finalTotals = cartTotals(next.spedizione);
-    const order = {
-      id: `MS-${Math.floor(10000 + Math.random() * 90000)}`,
+    const digits = next.carta.replace(/\s/g, "");
+    const body = {
       customer: {
         nome: next.nome.trim(),
         cognome: next.cognome.trim(),
@@ -139,18 +170,58 @@ function renderForm(values, errors) {
         note: next.note.trim(),
       },
       paymentMethod: next.pagamento,
+      shippingMethod: next.spedizione,
+      cardLast4: next.pagamento === "carta" ? digits.slice(-4) : "",
       lines: finalTotals.lines.map((line) => ({
-        name: line.product.name,
+        id: line.product.id,
         size: line.size,
+        color: line.color?.name || "",
         qty: line.qty,
-        price: line.product.price,
       })),
-      shipping: finalTotals.shipping,
-      total: finalTotals.total,
+      invoice: next.fattura
+        ? {
+            tipo: "fattura",
+            ragione: next.ragione.trim(),
+            cf: next.cf.trim(),
+            piva: next.piva.trim(),
+            sdi: next.sdi.trim(),
+            pec: next.pec.trim(),
+          }
+        : { tipo: "ricevuta" },
+      billingDifferent: next.fatturazione,
+      billing: {
+        indirizzo: next.bill_indirizzo.trim(),
+        cap: next.bill_cap.trim(),
+        citta: next.bill_citta.trim(),
+        provincia: next.bill_provincia.trim(),
+      },
+      termini: true,
+      privacy: true,
     };
-    sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));
-    clearCart();
-    location.href = `checkout.html?ordine=${encodeURIComponent(order.id)}`;
+    try {
+      const response = await fetch("/api/ordini", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(body),
+      });
+      let payload = {};
+      try {
+        payload = await response.json();
+      } catch {
+        payload = {};
+      }
+      if (!response.ok || !payload.ok) {
+        button.disabled = false;
+        renderForm(next, { form: payload.error || "Ordine non registrato." });
+        return;
+      }
+      sessionStorage.setItem(ORDER_KEY, JSON.stringify(payload.order));
+      clearCart();
+      location.href = `checkout.html?ordine=${encodeURIComponent(payload.order.id)}`;
+    } catch {
+      button.disabled = false;
+      renderForm(next, { form: "Il negozio non risponde. Riprova tra poco." });
+    }
   });
 }
 
@@ -171,6 +242,19 @@ function valuesFrom(form) {
     carta: data.get("carta") || "",
     scadenza: data.get("scadenza") || "",
     cvc: data.get("cvc") || "",
+    fattura: data.get("fattura") === "on",
+    ragione: data.get("ragione") || "",
+    cf: data.get("cf") || "",
+    piva: data.get("piva") || "",
+    sdi: data.get("sdi") || "",
+    pec: data.get("pec") || "",
+    fatturazione: data.get("fatturazione") === "on",
+    bill_indirizzo: data.get("bill_indirizzo") || "",
+    bill_cap: data.get("bill_cap") || "",
+    bill_citta: data.get("bill_citta") || "",
+    bill_provincia: data.get("bill_provincia") || "",
+    termini: data.get("termini") === "on",
+    privacy: data.get("privacy") === "on",
   };
 }
 
@@ -186,15 +270,35 @@ function validate(values) {
   if (!/^[A-Za-z]{2}$/.test(values.provincia.trim())) errors.provincia = "Usa la sigla, per esempio MI.";
   if (values.note.length > 240) errors.note = "Massimo 240 caratteri.";
   if (values.pagamento === "carta") {
-    if (!/^\d{16}$/.test(values.carta.replace(/\s/g, ""))) errors.carta = "Inserisci 16 cifre.";
+    if (!/^\d{16}$/.test(values.carta.replace(/\s/g, ""))) errors.carta = "Inserisci 16 cifre. Non vengono salvate.";
     if (!/^\d{2}\/\d{2}$/.test(values.scadenza.trim())) errors.scadenza = "Usa il formato MM/AA.";
     else {
       const [month, year] = values.scadenza.split("/").map(Number);
       const expiry = new Date(2000 + year, month, 0);
       if (month < 1 || month > 12 || expiry < new Date()) errors.scadenza = "Carta scaduta o data non valida.";
     }
-    if (!/^\d{3}$/.test(values.cvc.trim())) errors.cvc = "Inserisci 3 cifre.";
+    if (!/^\d{3}$/.test(values.cvc.trim())) errors.cvc = "Inserisci 3 cifre. Il CVC non parte dal browser.";
   }
+  if (values.fattura) {
+    if (values.ragione.trim().length < 2) errors.ragione = "Inserisci la ragione sociale.";
+    const cf = values.cf.trim().toUpperCase();
+    const piva = values.piva.replace(/\D/g, "");
+    if (!/^[A-Z0-9]{16}$/.test(cf) && !/^\d{11}$/.test(piva)) errors.cf = "Serve il codice fiscale o la partita IVA.";
+    if (cf && !/^[A-Z0-9]{16}$/.test(cf)) errors.cf = "Il codice fiscale ha 16 caratteri.";
+    if (values.piva.trim() && !/^\d{11}$/.test(piva)) errors.piva = "La partita IVA ha 11 cifre.";
+    const sdi = values.sdi.trim().toUpperCase();
+    if (sdi && !/^[A-Z0-9]{7}$/.test(sdi)) errors.sdi = "Il codice SDI ha 7 caratteri.";
+    const pecOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.pec.trim());
+    if (!pecOk && !/^[A-Z0-9]{7}$/.test(sdi)) errors.pec = "Inserisci il codice SDI o una PEC.";
+  }
+  if (values.fatturazione) {
+    if (values.bill_indirizzo.trim().length < 5) errors.bill_indirizzo = "Inserisci l'indirizzo di fatturazione.";
+    if (!/^\d{5}$/.test(values.bill_cap.trim())) errors.bill_cap = "Il CAP ha 5 cifre.";
+    if (values.bill_citta.trim().length < 2) errors.bill_citta = "Inserisci la città.";
+    if (!/^[A-Za-z]{2}$/.test(values.bill_provincia.trim())) errors.bill_provincia = "Usa la sigla, per esempio MI.";
+  }
+  if (!values.termini) errors.termini = "Serve l'accettazione dei termini.";
+  if (!values.privacy) errors.privacy = "Serve la lettura della privacy.";
   return errors;
 }
 
@@ -217,6 +321,19 @@ else {
       carta: "",
       scadenza: "",
       cvc: "",
+      fattura: false,
+      ragione: "",
+      cf: "",
+      piva: "",
+      sdi: "",
+      pec: "",
+      fatturazione: false,
+      bill_indirizzo: "",
+      bill_cap: "",
+      bill_citta: "",
+      bill_provincia: "",
+      termini: false,
+      privacy: false,
     },
     {}
   );
