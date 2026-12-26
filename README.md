@@ -52,3 +52,7 @@ URL pubblico: https://mercuriusearch.ita.com
 5. Opzionale: entry board su `index.html` / `home.html` e link nel lookbook
 
 Il checkout non invia ordini e non addebita pagamenti. Per una richiesta vera: `smlbresciani@gmail.com`.
+
+## Firmware M5StickS3
+
+Access Point ESP32-S3 per M5StickS3: `firmware/m5sticks3-ap/`. Il file da flashare è `firmware/m5sticks3-ap/dist/m5sticks3-ap.bin`.
