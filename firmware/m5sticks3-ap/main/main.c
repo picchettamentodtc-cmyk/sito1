@@ -1,8 +1,8 @@
 /*
  * Firmware Access Point per M5StickS3 (ESP32-S3-PICO-1-N8R8).
  *
- * All'avvio crea la rete Wi-Fi M5StickS3-AP, assegna gli indirizzi DHCP
- * e mostra SSID, password e IP sul display 135x240.
+ * All'avvio crea la rete Wi-Fi M5StickS3-AP, avvia il GATT BLE NimBLE
+ * e il modem cellulare PPPoS su Grove, poi mostra lo stato sul display.
  */
 
 #include <stdio.h>
@@ -34,7 +34,9 @@
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
 
+#include "ble_app.h"
 #include "font5x7.h"
+#include "modem_app.h"
 
 static const char *TAG = "m5sticks3-ap";
 
@@ -297,10 +299,13 @@ static void lcd_show_status(void)
     snprintf(line, sizeof(line), "%d / %d", s_sta_count, AP_MAX_STA);
     lcd_draw_text(8, 140, line, COLOR_FG, COLOR_BG, 1);
 
-    lcd_draw_text(8, 168, "Apri", COLOR_MUTED, COLOR_BG, 1);
-    lcd_draw_text(8, 180, "http://192.168.4.1", COLOR_ACCENT, COLOR_BG, 1);
+    lcd_draw_text(8, 164, "BLE", COLOR_MUTED, COLOR_BG, 1);
+    lcd_draw_text(40, 164, ble_app_status(), COLOR_FG, COLOR_BG, 1);
+    lcd_draw_text(8, 178, "MODEM", COLOR_MUTED, COLOR_BG, 1);
+    lcd_draw_text(52, 178, modem_app_status(), COLOR_FG, COLOR_BG, 1);
 
-    lcd_draw_text(8, 214, "KEY1/KEY2 aggiorna", COLOR_MUTED, COLOR_BG, 1);
+    lcd_draw_text(8, 198, "http://192.168.4.1", COLOR_ACCENT, COLOR_BG, 1);
+    lcd_draw_text(8, 220, "KEY1/KEY2 aggiorna", COLOR_MUTED, COLOR_BG, 1);
 }
 
 static void wifi_event_handler(void *arg, esp_event_base_t event_base, int32_t event_id, void *event_data)
@@ -360,6 +365,8 @@ static const char PAGE_HTML[] =
     "<p>SSID: <code>" AP_SSID "</code></p>"
     "<p>Password: <code>" AP_PASS "</code></p>"
     "<p>IP: <code>" AP_IP "</code></p>"
+    "<p>BLE: NimBLE GATT, nome <code>M5StickS3</code></p>"
+    "<p>Modem: esp_modem PPPoS su Grove G9/G10</p>"
     "<p><a href='/status' style='color:#6cf'>Stato JSON</a></p>"
     "</body></html>";
 
@@ -371,10 +378,10 @@ static esp_err_t root_get_handler(httpd_req_t *req)
 
 static esp_err_t status_get_handler(httpd_req_t *req)
 {
-    char json[192];
+    char json[256];
     snprintf(json, sizeof(json),
-             "{\"device\":\"M5StickS3\",\"mode\":\"ap\",\"ssid\":\"%s\",\"ip\":\"%s\",\"clients\":%d}",
-             AP_SSID, AP_IP, s_sta_count);
+             "{\"device\":\"M5StickS3\",\"mode\":\"ap\",\"ssid\":\"%s\",\"ip\":\"%s\",\"clients\":%d,\"ble\":\"%s\",\"modem\":\"%s\"}",
+             AP_SSID, AP_IP, s_sta_count, ble_app_status(), modem_app_status());
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
 }
@@ -492,9 +499,15 @@ static void ui_task(void *arg)
             s_sta_count = sta_list.num;
         }
         bool pressed = gpio_get_level(BTN_KEY1) == 0 || gpio_get_level(BTN_KEY2) == 0;
-        if (s_sta_count != last_count || pressed) {
+        static char last_ble[24];
+        static char last_modem[24];
+        bool ble_changed = strcmp(last_ble, ble_app_status()) != 0;
+        bool modem_changed = strcmp(last_modem, modem_app_status()) != 0;
+        if (s_sta_count != last_count || pressed || ble_changed || modem_changed) {
             lcd_show_status();
             last_count = s_sta_count;
+            strncpy(last_ble, ble_app_status(), sizeof(last_ble) - 1);
+            strncpy(last_modem, modem_app_status(), sizeof(last_modem) - 1);
         }
         vTaskDelay(pdMS_TO_TICKS(pressed ? 250 : 500));
     }
@@ -515,6 +528,8 @@ void app_main(void)
 
     wifi_init_softap();
     start_webserver();
+    ble_app_start();
+    modem_app_start();
     xTaskCreate(dns_server_task, "dns", 4096, NULL, 5, NULL);
     xTaskCreate(ui_task, "ui", 4096, NULL, 4, NULL);
 
