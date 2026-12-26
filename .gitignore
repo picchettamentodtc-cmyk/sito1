@@ -9,3 +9,8 @@ android/app/build/
 android/local.properties
 android/*.jks
 android/*.keystore
+firmware/m5sticks3-ap/build/
+firmware/m5sticks3-ap/sdkconfig
+firmware/m5sticks3-ap/sdkconfig.old
+firmware/m5sticks3-ap/managed_components/
+firmware/m5sticks3-ap/dependencies.lock
