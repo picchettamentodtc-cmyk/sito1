@@ -14,3 +14,6 @@ firmware/m5sticks3-ap/sdkconfig
 firmware/m5sticks3-ap/sdkconfig.old
 firmware/m5sticks3-ap/managed_components/
 firmware/m5sticks3-ap/dependencies.lock
+firmware/m5stickc-plus-rf/build/
+firmware/m5stickc-plus-rf/sdkconfig
+firmware/m5stickc-plus-rf/sdkconfig.old

@@ -56,3 +56,5 @@ Il checkout non invia ordini e non addebita pagamenti. Per una richiesta vera: `
 ## Firmware M5StickS3
 
 Access Point ESP32-S3 per M5StickS3: `firmware/m5sticks3-ap/`. Il file da flashare è `firmware/m5sticks3-ap/dist/m5sticks3-ap.bin`. I binari separati sono `bootloader.bin`, `partition-table.bin`, `nvs.bin` e `boot.bin` nella stessa cartella.
+
+Rilevamento Stick RF 2in1 per M5StickC Plus / Plus2: `firmware/m5stickc-plus-rf/`. Il file da flashare è `firmware/m5stickc-plus-rf/dist/m5stickc-plus-rf.bin`.
