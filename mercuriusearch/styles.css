@@ -1387,3 +1387,88 @@ h1, h2, h3,
   .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
   .doc-sheet, .doc-sheet * { background: #fff !important; color: #000 !important; }
 }
+
+/* Vetrina del negozio fisico: schermo in finestra, stesso muro del sito. */
+body.vetrina {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.vetrina-stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.9fr) minmax(16rem, 1.1fr);
+  align-items: end;
+  gap: 3vw;
+  padding: 5vh 4vw 7vh;
+}
+.vetrina-copy { display: grid; gap: 0.7rem; align-content: end; padding-bottom: 2vh; }
+.vetrina-brand,
+.vetrina-copy h1,
+.vetrina-copy .eyebrow,
+.vetrina-copy .lede,
+.vetrina-count {
+  width: fit-content;
+  max-width: 100%;
+  background: #000;
+  color: #f3f0e6;
+  padding: 0.08em 0.28em;
+}
+.vetrina-brand,
+.vetrina-copy h1 {
+  font-family: "Ruslan Display", Griffy, serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.vetrina-brand { font-size: clamp(1.1rem, 2vw, 1.6rem); }
+.vetrina-copy .eyebrow {
+  color: #d6ff3c;
+  font-family: "Courier New", Courier, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.vetrina-copy h1 { font-size: clamp(2.4rem, 6.4vw, 5.6rem); }
+.vetrina-copy h1 em { color: #d6ff3c; font-style: normal; background: #000; }
+.vetrina-copy .lede,
+.vetrina-count {
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+}
+.vetrina-photo { margin: 0; height: 86vh; }
+.vetrina-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  background: #111;
+  filter: contrast(1.05);
+}
+.vetrina-hint {
+  position: fixed;
+  right: 1rem;
+  bottom: 0.6rem;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.75rem;
+  background: #000;
+  color: #f3f0e6;
+  padding: 0.2rem 0.4rem;
+  opacity: 0.55;
+}
+@media (max-width: 800px) {
+  body.vetrina { overflow: auto; }
+  .vetrina-stage {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding-top: 3vh;
+  }
+  .vetrina-photo { height: 62vh; order: -1; }
+  .vetrina-copy h1 { font-size: clamp(2rem, 11vw, 3.4rem); }
+}
+@media print {
+  body.vetrina { overflow: visible; }
+  .vetrina-hint { display: none; }
+  .vetrina-stage { min-height: auto; }
+}
