@@ -18,3 +18,6 @@ firmware/m5sticks3-ap/dependencies.lock
 firmware/m5stickc-plus-rf/build/
 firmware/m5stickc-plus-rf/sdkconfig
 firmware/m5stickc-plus-rf/sdkconfig.old
+temario/node_modules/
+temario/.next/
+temario/.pglite/

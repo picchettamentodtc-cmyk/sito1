@@ -1,6 +1,8 @@
 # MercuriuSearch
 
-Negozio di abbigliamento. Il sito pubblicato è in `mercuriusearch/`. Include il catalogo MercuriuSearch e, dal negozio Next.js di `bb97f31`, le pagine privacy, termini e cookie più i capi Mercury Wool Overcoat e Mercury Runner.
+Negozio di abbigliamento. Il sito pubblicato è in `mercuriusearch/`.
+
+Temario, il motore di ricerca tematico pubblico, è in `temario/`. Include il catalogo MercuriuSearch e, dal negozio Next.js di `bb97f31`, le pagine privacy, termini e cookie più i capi Mercury Wool Overcoat e Mercury Runner.
 
 Ingresso, collezione, negozio con filtri, scheda, carrello, checkout dimostrativo, sezioni dedicate, cura e taglie, spedizioni, resi e lookbook.
 
