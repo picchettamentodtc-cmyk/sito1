@@ -1,24 +1,66 @@
-# Firmware Access Point M5StickS3
+# Firmware modem portatile M5StickS3
 
 Firmware `.bin` per **M5StickS3** (ESP32-S3-PICO-1-N8R8, 8 MB flash, 8 MB PSRAM).
 
-All'accensione il dispositivo crea una rete Wi-Fi locale, avvia Bluetooth LE e prepara un modem cellulare PPPoS.
+Lo Stick crea un hotspot Wi-Fi e condivide Internet verso i client con NAT. L'uplink puo essere:
 
-| Voce | Valore |
+1. una rete Wi-Fi a 2,4 GHz gia esistente, oppure l'hotspot del telefono (nessun hardware extra);
+2. un modem cellulare UART/PPP sulla porta Grove, se il Wi-Fi non e disponibile.
+
+| Voce | Valore di fabbrica |
 | --- | --- |
-| SSID | `M5StickS3-AP` |
-| Password | `m5sticks3` |
+| SSID hotspot | `M5StickS3-AP` |
+| Password hotspot | `m5sticks3` |
 | IP | `192.168.4.1` |
-| Canale | 1 |
 | Client massimi | 4 |
 | BLE | NimBLE, nome `M5StickS3` |
-| Modem | `esp_modem` UART1, Grove TX G9 / RX G10, APN `internet` |
+| Modem | UART Grove TX G9 / RX G10, APN `internet` |
 
-Il display mostra SSID, password, IP, client, stato BLE e stato modem. Collegati alla rete e apri [http://192.168.4.1/](http://192.168.4.1/).
+Il display mostra hotspot, uplink, segnale, client, batteria, BLE e modem. Collegati all'hotspot e apri [http://192.168.4.1/](http://192.168.4.1/).
 
-ESP32-S3 ha solo Bluetooth Low Energy: lo stack usato è NimBLE. Il servizio GATT `0xFFF0` espone lo stato AP sulla caratteristica `0xFFF1`.
+## Configurazione
 
-Lo StickS3 non ha un modem cellulare integrato. Il firmware inizializza `esp_modem` sulla porta Grove. Se il modem non risponde, AP e BLE restano attivi e lo stato modem diventa `assente`.
+La pagina in italiano permette di:
+
+- cercare le reti vicine e scegliere l'uplink;
+- impostare la password della rete uplink;
+- cambiare nome e password dell'hotspot;
+- attivare il modem, scegliere il modello, impostare APN e PIN SIM.
+
+Le impostazioni restano in NVS. La pagina non mostra le password o il PIN gia salvati: lascia il campo vuoto per non cambiarli.
+
+Finche non c'e uplink, il DNS dell'hotspot apre il portale di configurazione. Quando l'uplink e attivo, il DNS inoltra le richieste e i controlli di connettivita dei telefoni ricevono la risposta normale, cosi la navigazione non resta bloccata sul portale.
+
+Priorita uplink: Wi-Fi se connesso, altrimenti modem. Entrambi ritentano da soli.
+
+## Modem supportati
+
+UART 3,3 V, PPP. Scegli il profilo dalla pagina web.
+
+| Profilo | Moduli |
+| --- | --- |
+| Generico | modem AT Hayes con PPP, se i comandi base rispondono |
+| SIM7600 | SIMCom SIM7600 |
+| A7670 | SIMCom A7670 su UART, stesso profilo SIM7600 |
+| SIM800 | SIMCom SIM800 |
+| BG96 | Quectel BG96 |
+| SIM7000 | SIMCom SIM7000 |
+| SIM7070 | SIMCom SIM7070 |
+
+Non sono supportati i modem solo USB (A7670 USB, EC20 USB) e i moduli senza PPP.
+
+### Collegamento Grove
+
+Porta Grove HY2.0-4P dello StickS3:
+
+| Grove | StickS3 | Modem |
+| --- | --- | --- |
+| Nero | GND | GND |
+| Rosso | 5V | 5V, solo se il modulo assorbe meno di circa 0,38 A |
+| Giallo | G9 TX | RX del modem |
+| Bianco | G10 RX | TX del modem |
+
+Incrocia TX e RX. UART a 3,3 V: se il modem e a 5 V serve un adattatore di livello. Molti moduli LTE hanno picchi oltre 0,38 A: in quel caso alimenta il modem a parte e unisci solo GND, TX e RX. All'avvio il firmware abilita i 5 V sulla Grove se il pin non e gia alimentato dall'esterno.
 
 ## File
 
@@ -28,9 +70,11 @@ Lo StickS3 non ha un modem cellulare integrato. Il firmware inizializza `esp_mod
 - `dist/nvs.bin` — partizione NVS vuota, offset `0x9000`
 - `dist/boot.bin` — applicazione nella partizione di boot, offset `0x10000`
 
+La NVS vuota cancella una configurazione precedente. Per un aggiornamento che conserva le impostazioni, flasha bootloader, tabella e applicazione senza riscrivere `nvs.bin`.
+
 ## Flash
 
-Collega lo StickS3 via USB-C. Tieni premuto il tasto di accensione finché il LED verde lampeggia, poi rilascia: entra in download mode.
+Collega lo StickS3 via USB-C. Tieni premuto il tasto di accensione finche il LED verde lampeggia, poi rilascia: entra in download mode.
 
 ```bash
 python3 -m esptool --chip esp32s3 --port /dev/ttyACM0 --baud 921600 write_flash 0x0 dist/m5sticks3-ap.bin
@@ -46,7 +90,24 @@ python3 -m esptool --chip esp32s3 --port /dev/ttyACM0 --baud 921600 write_flash 
   0x10000 dist/boot.bin
 ```
 
-Su Windows la porta è di solito `COM3` o simile.
+Su Windows la porta e di solito `COM3` o simile.
+
+## Primo avvio
+
+1. Accendi lo Stick e collegati all'hotspot `M5StickS3-AP` con la password di fabbrica.
+2. Apri `http://192.168.4.1/`.
+3. Cerca la rete Wi-Fi o l'hotspot del telefono, inserisci la password e salva.
+4. Dopo il riavvio, ricollegati all'hotspot dello Stick. I client usano Internet quando il display indica uplink connesso.
+
+Per il modem: collegalo come sopra, imposta modello, APN e PIN, salva. Se il Wi-Fi uplink e attivo il modem resta in attesa.
+
+## Limiti
+
+- Solo Wi-Fi a 2,4 GHz. Niente reti aziendali WPA2-Enterprise.
+- Hotspot e uplink condividono la stessa radio: la banda e quella di un ESP32-S3, non di un router.
+- Massimo 4 client.
+- Lo StickS3 non ha un modem cellulare interno.
+- La percentuale batteria e una stima dalla tensione.
 
 ## Ricompilare
 

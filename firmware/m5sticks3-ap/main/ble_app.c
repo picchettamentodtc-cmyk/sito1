@@ -3,8 +3,10 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "config_store.h"
 #include "esp_log.h"
 #include "esp_wifi.h"
+#include "uplink.h"
 #include "host/ble_hs.h"
 #include "host/util/util.h"
 #include "nimble/nimble_port.h"
@@ -17,6 +19,9 @@ static const char *BLE_NAME = "M5StickS3";
 
 static uint8_t s_own_addr_type;
 static char s_status[24] = "avvio";
+static const app_config_t *s_cfg;
+
+void ble_app_set_config(const app_config_t *cfg);
 
 void ble_store_config_init(void);
 
@@ -36,9 +41,11 @@ static int gatt_access_status(uint16_t conn_handle, uint16_t attr_handle,
         clients = sta_list.num;
     }
 
-    char payload[96];
+    const char *ssid = (s_cfg && s_cfg->ap_ssid[0]) ? s_cfg->ap_ssid : "M5StickS3-AP";
+    char payload[128];
     int n = snprintf(payload, sizeof(payload),
-                     "ssid=M5StickS3-AP;ip=192.168.4.1;clients=%d", clients);
+                     "ssid=%s;ip=192.168.4.1;clients=%d;uplink=%s",
+                     ssid, clients, uplink_online() ? "online" : "offline");
     int rc = os_mbuf_append(ctxt->om, payload, n);
     return rc == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 }
@@ -78,6 +85,7 @@ static void advertise(void)
     rc = ble_gap_adv_set_fields(&fields);
     if (rc != 0) {
         ESP_LOGE(TAG, "adv fields rc=%d", rc);
+        snprintf(s_status, sizeof(s_status), "errore");
         return;
     }
 
@@ -128,11 +136,13 @@ static void on_sync(void)
     int rc = ble_hs_util_ensure_addr(0);
     if (rc != 0) {
         ESP_LOGE(TAG, "ensure addr rc=%d", rc);
+        snprintf(s_status, sizeof(s_status), "errore");
         return;
     }
     rc = ble_hs_id_infer_auto(0, &s_own_addr_type);
     if (rc != 0) {
         ESP_LOGE(TAG, "infer addr rc=%d", rc);
+        snprintf(s_status, sizeof(s_status), "errore");
         return;
     }
     advertise();
@@ -144,8 +154,14 @@ static void host_task(void *param)
     nimble_port_freertos_deinit();
 }
 
+void ble_app_set_config(const app_config_t *cfg)
+{
+    s_cfg = cfg;
+}
+
 esp_err_t ble_app_start(void)
 {
+    snprintf(s_status, sizeof(s_status), "avvio");
     esp_err_t err = nimble_port_init();
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "nimble_port_init failed: %s", esp_err_to_name(err));
@@ -175,7 +191,7 @@ esp_err_t ble_app_start(void)
 
     ble_store_config_init();
     nimble_port_freertos_init(host_task);
-    snprintf(s_status, sizeof(s_status), "avvio");
+    /* Non riscrivere "avvio": on_sync puo gia aver impostato "attivo". */
     return ESP_OK;
 }
 
