@@ -16,7 +16,7 @@ Lo Stick crea un hotspot Wi-Fi e condivide Internet verso i client con NAT. L'up
 | BLE | NimBLE, nome `M5StickS3` |
 | Modem | UART Grove TX G9 / RX G10, APN `internet` |
 
-Il display mostra hotspot, uplink, segnale, client, batteria, BLE e modem. Collegati all'hotspot e apri [http://192.168.4.1/](http://192.168.4.1/).
+Il display mostra hotspot, uplink, segnale, client, batteria, BLE, modem e, nella pagina indirizzi, IP uplink, gateway, DNS e IP pubblico. Collegati all'hotspot e apri la pagina all'IP dell'hotspot, di fabbrica [http://192.168.4.1/](http://192.168.4.1/).
 
 ## Configurazione
 
@@ -25,7 +25,17 @@ La pagina in italiano permette di:
 - cercare le reti vicine e scegliere l'uplink;
 - impostare la password della rete uplink;
 - cambiare nome e password dell'hotspot;
-- attivare il modem, scegliere il modello, impostare APN e PIN SIM.
+- attivare il modem, scegliere il modello, impostare APN e PIN SIM;
+- impostare IP e subnet dell'hotspot, intervallo DHCP, lease e server DNS;
+- prenotare un IP DHCP per un MAC;
+- usare un IP statico sull'uplink Wi-Fi;
+- accendere o spegnere il BLE, cambiarne il nome e richiedere un PIN.
+
+KEY1 cambia pagina sul display: stato, indirizzi, Bluetooth. Sulla pagina Bluetooth, KEY2 accende o spegne il BLE e riavvia.
+
+Da nRF Connect il servizio `FFF0` espone stato (`FFF1`), uplink (`FFF2`), hotspot (`FFF3`), IP (`FFF4`) e salvataggio (`FFF5`). Le password si possono scrivere, non rileggere. Se il PIN e attivo, il display mostra il codice durante l'associazione.
+
+L'ESP32-S3 ha solo Bluetooth Low Energy. Il tethering Bluetooth classico (PAN) non e disponibile: serve il Bluetooth Classic, che questo chip non ha.
 
 Le impostazioni restano in NVS. La pagina non mostra le password o il PIN gia salvati: lascia il campo vuoto per non cambiarli.
 

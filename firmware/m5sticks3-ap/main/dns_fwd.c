@@ -29,6 +29,7 @@ typedef struct {
 } dns_pending_t;
 
 static volatile bool s_online;
+static volatile uint32_t s_ap_ip = 0xC0A80401;
 static volatile uint32_t s_upstream_host;
 static dns_pending_t s_pending[DNS_PENDING_MAX];
 static uint16_t s_next_id = 1;
@@ -90,10 +91,10 @@ static void hijack_reply(const uint8_t *rx, int len, uint8_t *tx, int *out_len)
         tx[out++] = 0x01; /* TTL 1s: la cache scade appena l'uplink torna */
         tx[out++] = 0x00;
         tx[out++] = 0x04;
-        tx[out++] = AP_IP_B0;
-        tx[out++] = AP_IP_B1;
-        tx[out++] = AP_IP_B2;
-        tx[out++] = AP_IP_B3;
+        tx[out++] = (uint8_t)((s_ap_ip >> 24) & 0xFF);
+        tx[out++] = (uint8_t)((s_ap_ip >> 16) & 0xFF);
+        tx[out++] = (uint8_t)((s_ap_ip >> 8) & 0xFF);
+        tx[out++] = (uint8_t)(s_ap_ip & 0xFF);
     }
     *out_len = out;
 }
@@ -176,6 +177,13 @@ static void handle_upstream(void)
     rx[1] = (uint8_t)(slot->client_id & 0xFF);
     sendto(s_client_sock, rx, len, 0, (struct sockaddr *)&slot->client, sizeof(slot->client));
     slot->used = false;
+}
+
+void dns_fwd_set_ap_ip(uint32_t ap_ip_host)
+{
+    if (ap_ip_host) {
+        s_ap_ip = ap_ip_host;
+    }
 }
 
 static void handle_client(void)

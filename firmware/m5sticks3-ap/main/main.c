@@ -18,6 +18,7 @@
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_st7789.h"
 #include "esp_log.h"
+#include "esp_system.h"
 #include "nvs_flash.h"
 
 #include "driver/gpio.h"
@@ -29,6 +30,7 @@
 #include "config_store.h"
 #include "dns_fwd.h"
 #include "font5x7.h"
+#include "ip_net.h"
 #include "modem_app.h"
 #include "uplink.h"
 #include "web_ui.h"
@@ -336,7 +338,8 @@ static void lcd_show_status(void)
     clip_text(clipped, sizeof(clipped), s_cfg.ap_ssid);
     lcd_draw_text(8, 40, clipped, COLOR_ACCENT, COLOR_BG, 1);
 
-    lcd_draw_text(8, 56, "IP 192.168.4.1", COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "IP %s", s_cfg.ap_ip);
+    lcd_draw_text(8, 56, line, COLOR_FG, COLOR_BG, 1);
     snprintf(line, sizeof(line), "CLIENTI %d/%d", uplink_client_count(), UPLINK_AP_MAX_STA);
     lcd_draw_text(8, 70, line, COLOR_FG, COLOR_BG, 1);
 
@@ -372,8 +375,67 @@ static void lcd_show_status(void)
     lcd_draw_text(8, 180, "MODEM", COLOR_MUTED, COLOR_BG, 1);
     lcd_draw_text(52, 180, modem_app_status(), COLOR_FG, COLOR_BG, 1);
 
-    lcd_draw_text(8, 200, "http://192.168.4.1", COLOR_ACCENT, COLOR_BG, 1);
-    lcd_draw_text(8, 220, "KEY1/KEY2 aggiorna", COLOR_MUTED, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "http://%s", s_cfg.ap_ip);
+    lcd_draw_text(8, 200, line, COLOR_ACCENT, COLOR_BG, 1);
+    lcd_draw_text(8, 220, "KEY1 pagina KEY2 agg", COLOR_MUTED, COLOR_BG, 1);
+}
+
+static int s_page;
+
+static void lcd_show_ip(void)
+{
+    char ip[16], gw[16], dns[16], line[32];
+    ip_net_uplink_info(ip, gw, dns, sizeof(ip));
+    lcd_fill_rect(0, 0, LCD_H_RES, LCD_V_RES, COLOR_BG);
+    lcd_fill_rect(0, 0, LCD_H_RES, 22, COLOR_BAR);
+    lcd_draw_text(8, 7, "Indirizzi", COLOR_FG, COLOR_BAR, 1);
+    snprintf(line, sizeof(line), "AP %s", s_cfg.ap_ip);
+    lcd_draw_text(8, 36, line, COLOR_ACCENT, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "MASK %s", s_cfg.ap_mask);
+    lcd_draw_text(8, 52, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "DHCP %s", s_cfg.dhcp_start);
+    lcd_draw_text(8, 72, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "  %s", s_cfg.dhcp_end);
+    lcd_draw_text(8, 88, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "UP %s", ip);
+    lcd_draw_text(8, 112, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "GW %s", gw);
+    lcd_draw_text(8, 128, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "DNS %s", dns);
+    lcd_draw_text(8, 144, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "PUB %s", ip_net_public_ip());
+    lcd_draw_text(8, 160, line, COLOR_FG, COLOR_BG, 1);
+    lcd_draw_text(8, 220, "KEY1 pagina", COLOR_MUTED, COLOR_BG, 1);
+}
+
+static void lcd_show_ble(void)
+{
+    char line[32];
+    lcd_fill_rect(0, 0, LCD_H_RES, LCD_V_RES, COLOR_BG);
+    lcd_fill_rect(0, 0, LCD_H_RES, 22, COLOR_BAR);
+    lcd_draw_text(8, 7, "Bluetooth", COLOR_FG, COLOR_BAR, 1);
+    lcd_draw_text(8, 40, s_cfg.ble_name, COLOR_ACCENT, COLOR_BG, 1);
+    lcd_draw_text(8, 60, ble_app_status(), COLOR_FG, COLOR_BG, 1);
+    lcd_draw_text(8, 84, s_cfg.ble_enabled ? "BLE acceso" : "BLE spento", COLOR_FG, COLOR_BG, 1);
+    lcd_draw_text(8, 104, s_cfg.ble_pin_on ? "PIN richiesto" : "PIN spento", COLOR_FG, COLOR_BG, 1);
+    if (ble_app_passkey()[0]) {
+        snprintf(line, sizeof(line), "PIN %s", ble_app_passkey());
+        lcd_draw_text(8, 128, line, COLOR_WARN, COLOR_BG, 1);
+    }
+    lcd_draw_text(8, 160, "KEY2 accende/spegne", COLOR_MUTED, COLOR_BG, 1);
+    lcd_draw_text(8, 180, "Poi riavvia", COLOR_MUTED, COLOR_BG, 1);
+    lcd_draw_text(8, 220, "KEY1 pagina", COLOR_MUTED, COLOR_BG, 1);
+}
+
+static void lcd_show_page(void)
+{
+    if (s_page == 1) {
+        lcd_show_ip();
+    } else if (s_page == 2) {
+        lcd_show_ble();
+    } else {
+        lcd_show_status();
+    }
 }
 
 static void ui_task(void *arg)
@@ -389,16 +451,29 @@ static void ui_task(void *arg)
     char last[192] = {0};
     while (1) {
         char now[192];
-        bool pressed = gpio_get_level(BTN_KEY1) == 0 || gpio_get_level(BTN_KEY2) == 0;
-        snprintf(now, sizeof(now), "%d|%s|%s|%s|%d|%d|%s|%s",
+        bool key1 = gpio_get_level(BTN_KEY1) == 0;
+        bool key2 = gpio_get_level(BTN_KEY2) == 0;
+        static bool key1_was;
+        static bool key2_was;
+        if (key1 && !key1_was) {
+            s_page = (s_page + 1) % 3;
+        }
+        if (key2 && !key2_was && s_page == 2) {
+            s_cfg.ble_enabled = !s_cfg.ble_enabled;
+            config_store_save(&s_cfg);
+            esp_restart();
+        }
+        key1_was = key1;
+        key2_was = key2;
+        snprintf(now, sizeof(now), "%d|%s|%s|%s|%d|%d|%s|%s|%d|%s",
                  uplink_client_count(), uplink_status_it(), ble_app_status(), modem_app_status(),
                  uplink_wifi_rssi(), board_battery_percent(),
-                 uplink_online() ? "on" : "off", s_cfg.ap_ssid);
-        if (pressed || strcmp(last, now) != 0) {
-            lcd_show_status();
+                 uplink_online() ? "on" : "off", s_cfg.ap_ip, s_page, ble_app_passkey());
+        if (key1 || key2 || strcmp(last, now) != 0) {
+            lcd_show_page();
             strncpy(last, now, sizeof(last) - 1);
         }
-        vTaskDelay(pdMS_TO_TICKS(pressed ? 250 : 500));
+        vTaskDelay(pdMS_TO_TICKS((key1 || key2) ? 250 : 500));
     }
 }
 
@@ -418,11 +493,12 @@ void app_main(void)
 
     ESP_ERROR_CHECK(uplink_start(&s_cfg));
     ESP_ERROR_CHECK(dns_fwd_start());
+    ip_net_public_start();
     ble_app_set_config(&s_cfg);
     ble_app_start();
     modem_app_start(&s_cfg);
     ESP_ERROR_CHECK(web_ui_start(&s_cfg));
     xTaskCreate(ui_task, "ui", 4096, NULL, 4, NULL);
 
-    lcd_show_status();
+    lcd_show_page();
 }

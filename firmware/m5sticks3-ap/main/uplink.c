@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "dns_fwd.h"
+#include "ip_net.h"
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_netif.h"
@@ -50,20 +51,25 @@ static uint32_t dns_from_netif(esp_netif_t *netif)
     return ntohl(dns.ip.u_addr.ip4.addr);
 }
 
-static void offer_ap_dns(void)
+void uplink_refresh_dns_offer(void)
 {
-    if (s_ap_netif == NULL) {
-        return;
+    uint32_t ap = 0;
+    config_parse_ip(s_cfg.ap_ip, &ap);
+    uint32_t dns1 = ap;
+    uint32_t dns2 = 0;
+    if (s_cfg.dns_mode == 2) {
+        if (!config_parse_ip(s_cfg.dns1, &dns1)) {
+            dns1 = ap;
+        }
+        config_parse_ip(s_cfg.dns2, &dns2);
+    } else if (s_cfg.dns_mode == 1 && (s_wifi_online || s_ppp_online)) {
+        dns1 = dns_from_netif(s_wifi_online ? s_sta_netif : s_ppp_netif);
+        if (dns1 == 0) {
+            dns1 = ap;
+        }
     }
-    esp_netif_dns_info_t dns = {0};
-    dns.ip.type = ESP_IPADDR_TYPE_V4;
-    dns.ip.u_addr.ip4.addr = ESP_IP4TOADDR(192, 168, 4, 1);
-    uint8_t offer = 0x02;
-    ESP_ERROR_CHECK_WITHOUT_ABORT(esp_netif_dhcps_stop(s_ap_netif));
-    ESP_ERROR_CHECK_WITHOUT_ABORT(
-        esp_netif_dhcps_option(s_ap_netif, ESP_NETIF_OP_SET, ESP_NETIF_DOMAIN_NAME_SERVER, &offer, sizeof(offer)));
-    ESP_ERROR_CHECK_WITHOUT_ABORT(esp_netif_set_dns_info(s_ap_netif, ESP_NETIF_DNS_MAIN, &dns));
-    ESP_ERROR_CHECK_WITHOUT_ABORT(esp_netif_dhcps_start(s_ap_netif));
+    ip_net_set_dns_offer(dns1, dns2);
+    dns_fwd_set_ap_ip(ap);
 }
 
 static void refresh_route_locked(void)
@@ -111,6 +117,7 @@ static void refresh_route_locked(void)
         }
     }
     dns_fwd_set_upstream(online, online ? dns : 0);
+    uplink_refresh_dns_offer();
 }
 
 static void refresh_route(void)
@@ -195,9 +202,16 @@ static void apply_ap_config(void)
     strncpy((char *)ap.ap.ssid, s_cfg.ap_ssid, sizeof(ap.ap.ssid) - 1);
     ap.ap.ssid_len = strlen(s_cfg.ap_ssid);
     strncpy((char *)ap.ap.password, s_cfg.ap_pass, sizeof(ap.ap.password) - 1);
-    ap.ap.channel = AP_CHANNEL_DEFAULT;
-    ap.ap.max_connection = UPLINK_AP_MAX_STA;
+    ap.ap.channel = s_cfg.ap_channel ? s_cfg.ap_channel : AP_CHANNEL_DEFAULT;
+    ap.ap.max_connection = s_cfg.max_clients ? s_cfg.max_clients : UPLINK_AP_MAX_STA;
+    ap.ap.ssid_hidden = s_cfg.ap_hidden ? 1 : 0;
     ap.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    if (strcmp(s_cfg.ap_auth, "wpa3") == 0) {
+        ap.ap.authmode = WIFI_AUTH_WPA3_PSK;
+        ap.ap.pmf_cfg.required = true;
+    } else if (strcmp(s_cfg.ap_auth, "wpa2wpa3") == 0) {
+        ap.ap.authmode = WIFI_AUTH_WPA2_WPA3_PSK;
+    }
     ap.ap.pmf_cfg.required = false;
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap));
 }
@@ -235,10 +249,12 @@ esp_err_t uplink_start(const app_config_t *cfg)
     ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &wifi_event_handler, NULL, NULL));
 
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
+    ip_net_apply_ap(s_ap_netif, &s_cfg);
     apply_ap_config();
     apply_sta_config();
+    ip_net_apply_sta_static(s_sta_netif, &s_cfg);
     ESP_ERROR_CHECK(esp_wifi_start());
-    offer_ap_dns();
+    ip_net_start_dhcp(&s_cfg);
     refresh_route();
 
     xTaskCreate(reconnect_task, "sta_reconn", 3072, NULL, 4, NULL);
@@ -312,6 +328,17 @@ const char *uplink_kind_it(void)
 esp_netif_t *uplink_ap_netif(void)
 {
     return s_ap_netif;
+}
+
+esp_netif_t *uplink_wan_netif(void)
+{
+    if (s_wifi_online) {
+        return s_sta_netif;
+    }
+    if (s_ppp_online) {
+        return s_ppp_netif;
+    }
+    return NULL;
 }
 
 esp_err_t uplink_scan(uplink_scan_ap_t *out, uint16_t *count)

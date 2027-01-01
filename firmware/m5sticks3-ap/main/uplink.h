@@ -30,5 +30,7 @@ const char *uplink_wifi_ssid(void);
 const char *uplink_status_it(void);
 const char *uplink_kind_it(void);
 esp_netif_t *uplink_ap_netif(void);
+esp_netif_t *uplink_wan_netif(void);
+void uplink_refresh_dns_offer(void);
 esp_err_t uplink_scan(uplink_scan_ap_t *out, uint16_t *count);
 const char *uplink_auth_it(wifi_auth_mode_t auth);

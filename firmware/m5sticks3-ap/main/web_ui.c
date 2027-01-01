@@ -7,6 +7,7 @@
 #include "ble_app.h"
 #include "board.h"
 #include "dns_fwd.h"
+#include "ip_net.h"
 #include "esp_http_server.h"
 #include "esp_log.h"
 #include "esp_system.h"
@@ -171,7 +172,7 @@ static esp_err_t send_page(httpd_req_t *req)
         ".ok{color:#7dffa0} .warn{color:#fc6} a{color:#8cf} ul{padding-left:18px}"
         "</style></head><body><main><h1>Modem portatile M5StickS3</h1>");
 
-    char chunk[2048];
+    char chunk[3072];
     snprintf(chunk, sizeof(chunk),
              "<section><strong>Stato</strong><p id='stato' class='muted'>Caricamento...</p>"
              "<p class='muted'>Pagina locale: <a href='http://192.168.4.1/'>http://192.168.4.1/</a></p>"
@@ -216,7 +217,7 @@ static esp_err_t send_page(httpd_req_t *req)
              "placeholder='Lascia vuoto per non cambiare'>"
              "<p class='muted'>%s</p>"
              "<label><input type='checkbox' name='pin_clear' value='1' style='width:auto'> Cancella PIN salvato</label>"
-             "<button type='submit'>Salva e riavvia</button></form></section>",
+             "</section>",
              ap_ssid,
              s_cfg->modem_enabled ? "checked" : "",
              strcmp(s_cfg->modem_model, "generico") == 0 ? " selected" : "",
@@ -229,6 +230,52 @@ static esp_err_t send_page(httpd_req_t *req)
              apn, pin_saved);
     httpd_resp_sendstr_chunk(req, chunk);
 
+    char ipinfo[16], gwinfo[16], dnsinfo[16];
+    ip_net_uplink_info(ipinfo, gwinfo, dnsinfo, sizeof(ipinfo));
+    snprintf(chunk, sizeof(chunk),
+             "<section><strong>Indirizzi</strong>"
+             "<p class='muted'>Uplink IP %s<br>Gateway %s<br>DNS %s<br>IP pubblico %s</p>"
+             "<label>IP hotspot</label><input name='ap_ip' maxlength='15' value='%s'>"
+             "<label>Subnet hotspot</label><input name='ap_mask' maxlength='15' value='%s'>"
+             "<label>DHCP da</label><input name='dhcp_start' maxlength='15' value='%s'>"
+             "<label>DHCP a</label><input name='dhcp_end' maxlength='15' value='%s'>"
+             "<label>Lease minuti</label><input name='lease_min' type='number' min='2' max='10080' value='%u'>"
+             "<label>DNS client</label><select name='dns_mode'>"
+             "<option value='0'%s>Inoltro dallo Stick</option>"
+             "<option value='1'%s>DNS dell'uplink</option>"
+             "<option value='2'%s>DNS personalizzati</option></select>"
+             "<label>DNS 1</label><input name='dns1' maxlength='15' value='%s'>"
+             "<label>DNS 2</label><input name='dns2' maxlength='15' value='%s'>"
+             "<label><input type='checkbox' name='sta_static' value='1' style='width:auto' %s> IP statico sull'uplink Wi-Fi</label>"
+             "<label>IP uplink</label><input name='sta_ip' maxlength='15' value='%s'>"
+             "<label>Gateway uplink</label><input name='sta_gw' maxlength='15' value='%s'>"
+             "<label>Subnet uplink</label><input name='sta_mask' maxlength='15' value='%s'>"
+             "<label>DNS uplink</label><input name='sta_dns' maxlength='15' value='%s'>"
+             "<label>Prenotazione MAC</label><input name='res_mac' maxlength='17' placeholder='AA:BB:CC:DD:EE:FF'>"
+             "<label>IP prenotato</label><input name='res_ip' maxlength='15' placeholder='192.168.4.10'>"
+             "<p class='muted'>Prenotazioni salvate: %u. Una nuova coppia MAC/IP viene aggiunta al salvataggio.</p>"
+             "</section><section><strong>Bluetooth</strong>"
+             "<p class='muted'>L'ESP32-S3 ha solo BLE. Non puo fare tethering Bluetooth classico.</p>"
+             "<label><input type='checkbox' name='ble_en' value='1' style='width:auto' %s> Bluetooth attivo</label>"
+             "<label>Nome BLE</label><input name='ble_name' maxlength='24' value='%s'>"
+             "<label><input type='checkbox' name='ble_pin_on' value='1' style='width:auto' %s> Richiedi PIN di associazione</label>"
+             "<label>PIN BLE a 6 cifre</label><input name='ble_pin' maxlength='6' inputmode='numeric' placeholder='Lascia vuoto per non cambiare'>"
+             "<p class='muted'>Da nRF Connect: servizio FFF0. FFF1 stato, FFF2 uplink, FFF3 hotspot, FFF4 IP, FFF5 salva. Le password non si rileggono.</p>"
+             "<button type='submit'>Salva e riavvia</button></form></section>",
+             ipinfo, gwinfo, dnsinfo, ip_net_public_ip(),
+             s_cfg->ap_ip, s_cfg->ap_mask, s_cfg->dhcp_start, s_cfg->dhcp_end, s_cfg->lease_min,
+             s_cfg->dns_mode == 0 ? " selected" : "",
+             s_cfg->dns_mode == 1 ? " selected" : "",
+             s_cfg->dns_mode == 2 ? " selected" : "",
+             s_cfg->dns1, s_cfg->dns2,
+             s_cfg->sta_static ? "checked" : "",
+             s_cfg->sta_ip, s_cfg->sta_gw, s_cfg->sta_mask, s_cfg->sta_dns,
+             s_cfg->res_count,
+             s_cfg->ble_enabled ? "checked" : "",
+             s_cfg->ble_name,
+             s_cfg->ble_pin_on ? "checked" : "");
+    httpd_resp_sendstr_chunk(req, chunk);
+
     httpd_resp_sendstr_chunk(req,
         "<script>"
         "async function refresh(){try{const r=await fetch('/status');const j=await r.json();"
@@ -237,6 +284,8 @@ static esp_err_t send_page(httpd_req_t *req)
         "'<br>Segnale Wi-Fi: '+(j.rssi?j.rssi+' dBm':'n.d.')+"
         "'<br>Clienti: '+j.clients+' / 4<br>Batteria: '+(j.battery>=0?j.battery+'%':'n.d.')+"
         "'<br>BLE: '+j.ble+'<br>Modem: '+j.modem+"
+        "'<br>IP uplink: '+j.uplink_ip+'<br>Gateway: '+j.gateway+'<br>DNS: '+j.dns_server+"
+        "'<br>IP pubblico: '+j.public_ip+"
         "'<br>Internet: '+(j.online?'si':'no, configura un uplink');}catch(e){}}"
         "async function scan(){const ul=document.getElementById('reti');ul.innerHTML='<li>Ricerca...</li>';"
         "try{const r=await fetch('/scan');const j=await r.json();ul.innerHTML='';"
@@ -266,13 +315,17 @@ static esp_err_t status_get_handler(httpd_req_t *req)
     json_escape(ble_app_status(), ble, sizeof(ble));
     json_escape(modem_app_status(), modem, sizeof(modem));
 
-    char json[512];
+    char ip[16], gw[16], dns[16];
+    ip_net_uplink_info(ip, gw, dns, sizeof(ip));
+    char json[640];
     snprintf(json, sizeof(json),
              "{\"online\":%s,\"uplink\":\"%s\",\"kind\":\"%s\",\"rssi\":%d,\"clients\":%d,"
-             "\"battery\":%d,\"ble\":\"%s\",\"modem\":\"%s\",\"dns\":\"%s\"}",
+             "\"battery\":%d,\"ble\":\"%s\",\"modem\":\"%s\",\"dns\":\"%s\","
+             "\"uplink_ip\":\"%s\",\"gateway\":\"%s\",\"dns_server\":\"%s\",\"public_ip\":\"%s\",\"ap_ip\":\"%s\"}",
              uplink_online() ? "true" : "false", uplink, kind, uplink_wifi_rssi(),
              uplink_client_count(), board_battery_percent(), ble, modem,
-             dns_fwd_online() ? "inoltro" : "portale");
+             dns_fwd_online() ? "inoltro" : "portale",
+             ip, gw, dns, ip_net_public_ip(), s_cfg->ap_ip);
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
 }
@@ -319,7 +372,7 @@ static bool copy_if_set(const char *body, const char *key, char *dst, size_t dst
 
 static esp_err_t save_post_handler(httpd_req_t *req)
 {
-    char body[1280];
+    char body[2048];
     if (!read_body(req, body, sizeof(body))) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "modulo troppo grande");
         return ESP_FAIL;
@@ -352,6 +405,78 @@ static esp_err_t save_post_handler(httpd_req_t *req)
     }
     if (next.sta_ssid[0] == '\0') {
         next.sta_pass[0] = '\0';
+        next.net_count = 0;
+    } else {
+        next.net_count = 1;
+        strncpy(next.nets[0].ssid, next.sta_ssid, sizeof(next.nets[0].ssid) - 1);
+        strncpy(next.nets[0].pass, next.sta_pass, sizeof(next.nets[0].pass) - 1);
+        next.nets[0].priority = 1;
+    }
+
+    if (form_get(body, "ap_ip", value, sizeof(value)) && config_parse_ip(value, NULL)) {
+        strncpy(next.ap_ip, value, sizeof(next.ap_ip) - 1);
+    }
+    if (form_get(body, "ap_mask", value, sizeof(value)) && config_parse_ip(value, NULL)) {
+        strncpy(next.ap_mask, value, sizeof(next.ap_mask) - 1);
+    }
+    if (form_get(body, "dhcp_start", value, sizeof(value)) && config_parse_ip(value, NULL)) {
+        strncpy(next.dhcp_start, value, sizeof(next.dhcp_start) - 1);
+    }
+    if (form_get(body, "dhcp_end", value, sizeof(value)) && config_parse_ip(value, NULL)) {
+        strncpy(next.dhcp_end, value, sizeof(next.dhcp_end) - 1);
+    }
+    if (form_get(body, "lease_min", value, sizeof(value))) {
+        next.lease_min = (uint16_t)atoi(value);
+    }
+    if (form_get(body, "dns_mode", value, sizeof(value))) {
+        next.dns_mode = (uint8_t)atoi(value);
+    }
+    if (form_get(body, "dns1", value, sizeof(value))) {
+        strncpy(next.dns1, value, sizeof(next.dns1) - 1);
+    }
+    if (form_get(body, "dns2", value, sizeof(value))) {
+        strncpy(next.dns2, value, sizeof(next.dns2) - 1);
+    }
+    char sta_static[4] = {0};
+    form_get(body, "sta_static", sta_static, sizeof(sta_static));
+    next.sta_static = sta_static[0] == '1';
+    if (form_get(body, "sta_ip", value, sizeof(value))) {
+        strncpy(next.sta_ip, value, sizeof(next.sta_ip) - 1);
+    }
+    if (form_get(body, "sta_gw", value, sizeof(value))) {
+        strncpy(next.sta_gw, value, sizeof(next.sta_gw) - 1);
+    }
+    if (form_get(body, "sta_mask", value, sizeof(value))) {
+        strncpy(next.sta_mask, value, sizeof(next.sta_mask) - 1);
+    }
+    if (form_get(body, "sta_dns", value, sizeof(value))) {
+        strncpy(next.sta_dns, value, sizeof(next.sta_dns) - 1);
+    }
+    char res_mac[24] = {0};
+    char res_ip[20] = {0};
+    form_get(body, "res_mac", res_mac, sizeof(res_mac));
+    form_get(body, "res_ip", res_ip, sizeof(res_ip));
+    if (res_mac[0] && config_parse_ip(res_ip, NULL) && next.res_count < CFG_RES_MAX) {
+        unsigned m[6];
+        if (sscanf(res_mac, "%x:%x:%x:%x:%x:%x", &m[0], &m[1], &m[2], &m[3], &m[4], &m[5]) == 6) {
+            for (int i = 0; i < 6; i++) {
+                next.res_mac[next.res_count][i] = (uint8_t)m[i];
+            }
+            strncpy(next.res_ip[next.res_count], res_ip, sizeof(next.res_ip[0]) - 1);
+            next.res_count++;
+        }
+    }
+    char ble_en[4] = {0};
+    char ble_pin_on[4] = {0};
+    form_get(body, "ble_en", ble_en, sizeof(ble_en));
+    form_get(body, "ble_pin_on", ble_pin_on, sizeof(ble_pin_on));
+    next.ble_enabled = ble_en[0] == '1';
+    next.ble_pin_on = ble_pin_on[0] == '1';
+    if (form_get(body, "ble_name", value, sizeof(value)) && value[0]) {
+        strncpy(next.ble_name, value, sizeof(next.ble_name) - 1);
+    }
+    if (form_get(body, "ble_pin", value, sizeof(value)) && strlen(value) == 6) {
+        strncpy(next.ble_pin, value, sizeof(next.ble_pin) - 1);
     }
 
     if (form_get(body, "apn", value, sizeof(value)) && value[0] != '\0') {

@@ -6,6 +6,7 @@ idf_component_register(
         "config_store.c"
         "uplink.c"
         "dns_fwd.c"
+        "ip_net.c"
         "web_ui.c"
     INCLUDE_DIRS "."
     PRIV_REQUIRES
@@ -14,6 +15,7 @@ idf_component_register(
         esp_netif
         esp_event
         esp_http_server
+        esp_http_client
         esp_lcd
         driver
         bt
