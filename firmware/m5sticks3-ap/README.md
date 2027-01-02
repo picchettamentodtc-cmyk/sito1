@@ -31,7 +31,9 @@ La pagina in italiano permette di:
 - usare un IP statico sull'uplink Wi-Fi;
 - accendere o spegnere il BLE, cambiarne il nome e richiedere un PIN.
 
-KEY1 cambia pagina sul display: stato, indirizzi, Bluetooth. Sulla pagina Bluetooth, KEY2 accende o spegne il BLE e riavvia.
+KEY1 cambia pagina sul display: stato, indirizzi, Bluetooth, firewall. Sulla pagina Bluetooth, KEY2 accende o spegne il BLE e riavvia. Sulla pagina firewall, KEY2 chiude l'avviso di un dispositivo nuovo.
+
+Il firewall e un modulo che si puo spegnere dalla pagina. Di fabbrica e acceso sul profilo standard: blocca le connessioni in ingresso dall'uplink e lascia passare le risposte alle richieste dei client. Si possono bloccare o consentire singoli MAC, togliere Internet a un client, bloccare IP, reti e porte di destinazione, e bloccare domini dal DNS. L'isolamento dei client e opzionale. I profili sono aperto, standard e rigido. Il profilo rigido isola i client e blocca i dispositivi sconosciuti. Ogni client puo avere un limite in kbit/s e una fascia oraria. L'orario vale solo dopo la sincronizzazione NTP, quindi serve un uplink. Il registro e su `/fwlog`. Le regole restano in NVS.
 
 Da nRF Connect il servizio `FFF0` espone stato (`FFF1`), uplink (`FFF2`), hotspot (`FFF3`), IP (`FFF4`) e salvataggio (`FFF5`). Le password si possono scrivere, non rileggere. Se il PIN e attivo, il display mostra il codice durante l'associazione.
 
@@ -118,6 +120,9 @@ Per il modem: collegalo come sopra, imposta modello, APN e PIN, salva. Se il Wi-
 - Massimo 4 client.
 - Lo StickS3 non ha un modem cellulare interno.
 - La percentuale batteria e una stima dalla tensione.
+- Il firewall filtra IPv4 sull'hotspot e sull'uplink. Non e un firewall da router: niente ispezione profonda, niente IPv6, tabella connessioni piccola.
+- Il limite di banda scarta pacchetti oltre la soglia, non modella la coda di un router.
+- Gli orari restano inattivi finche l'orologio non e sincronizzato.
 
 ## Ricompilare
 

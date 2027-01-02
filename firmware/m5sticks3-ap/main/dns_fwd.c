@@ -2,6 +2,8 @@
 
 #include <string.h>
 
+#include "firewall.h"
+
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -186,6 +188,48 @@ void dns_fwd_set_ap_ip(uint32_t ap_ip_host)
     }
 }
 
+static bool query_name(const uint8_t *pkt, int len, char *out, size_t out_len)
+{
+    int pos = 12;
+    size_t used = 0;
+    out[0] = '\0';
+    while (pos < len) {
+        uint8_t lab = pkt[pos++];
+        if (lab == 0) {
+            return used > 0;
+        }
+        if ((lab & 0xC0) != 0 || pos + lab > len || used + lab + 2 >= out_len) {
+            return false;
+        }
+        if (used) {
+            out[used++] = '.';
+        }
+        memcpy(out + used, pkt + pos, lab);
+        used += lab;
+        out[used] = '\0';
+        pos += lab;
+    }
+    return false;
+}
+
+static void nxdomain_reply(const uint8_t *rx, int len, uint8_t *tx, int *out_len)
+{
+    if (len < 12 || len > DNS_MAX_PACKET) {
+        *out_len = 0;
+        return;
+    }
+    memcpy(tx, rx, (size_t)len);
+    tx[2] = 0x81;
+    tx[3] = 0x83;
+    tx[6] = 0;
+    tx[7] = 0;
+    tx[8] = 0;
+    tx[9] = 0;
+    tx[10] = 0;
+    tx[11] = 0;
+    *out_len = len;
+}
+
 static void handle_client(void)
 {
     uint8_t rx[DNS_MAX_PACKET];
@@ -194,6 +238,16 @@ static void handle_client(void)
     socklen_t slen = sizeof(source);
     int len = recvfrom(s_client_sock, rx, sizeof(rx), 0, (struct sockaddr *)&source, &slen);
     if (len < 12) {
+        return;
+    }
+
+    char qname[96];
+    if (query_name(rx, len, qname, sizeof(qname)) && firewall_domain_blocked(qname)) {
+        int out = 0;
+        nxdomain_reply(rx, len, tx, &out);
+        if (out > 0) {
+            sendto(s_client_sock, tx, out, 0, (struct sockaddr *)&source, slen);
+        }
         return;
     }
 

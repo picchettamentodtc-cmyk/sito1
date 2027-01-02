@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "dns_fwd.h"
+#include "firewall.h"
 #include "ip_net.h"
 #include "esp_event.h"
 #include "esp_log.h"
@@ -137,6 +138,7 @@ static void wifi_event_handler(void *arg, esp_event_base_t event_base, int32_t e
     if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_AP_STACONNECTED) {
         wifi_event_ap_staconnected_t *event = (wifi_event_ap_staconnected_t *)event_data;
         ESP_LOGI(TAG, "client connesso aid=%d", event->aid);
+        firewall_note_join(event->mac, event->aid);
     } else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_AP_STADISCONNECTED) {
         wifi_event_ap_stadisconnected_t *event = (wifi_event_ap_stadisconnected_t *)event_data;
         ESP_LOGI(TAG, "client uscito aid=%d", event->aid);
@@ -255,6 +257,7 @@ esp_err_t uplink_start(const app_config_t *cfg)
     ip_net_apply_sta_static(s_sta_netif, &s_cfg);
     ESP_ERROR_CHECK(esp_wifi_start());
     ip_net_start_dhcp(&s_cfg);
+    firewall_attach(s_ap_netif, s_sta_netif);
     refresh_route();
 
     xTaskCreate(reconnect_task, "sta_reconn", 3072, NULL, 4, NULL);
@@ -266,6 +269,7 @@ esp_err_t uplink_start(const app_config_t *cfg)
 void uplink_set_ppp_netif(esp_netif_t *ppp)
 {
     s_ppp_netif = ppp;
+    firewall_attach_ppp(ppp);
 }
 
 void uplink_notify_ppp(bool online)

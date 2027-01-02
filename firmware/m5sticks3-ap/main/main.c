@@ -29,6 +29,7 @@
 #include "board.h"
 #include "config_store.h"
 #include "dns_fwd.h"
+#include "firewall.h"
 #include "font5x7.h"
 #include "ip_net.h"
 #include "modem_app.h"
@@ -427,12 +428,40 @@ static void lcd_show_ble(void)
     lcd_draw_text(8, 220, "KEY1 pagina", COLOR_MUTED, COLOR_BG, 1);
 }
 
+static void lcd_show_firewall(void)
+{
+    firewall_cfg_t *fw = firewall_cfg();
+    char line[32];
+    lcd_fill_rect(0, 0, LCD_H_RES, LCD_V_RES, COLOR_BG);
+    lcd_fill_rect(0, 0, LCD_H_RES, 22, COLOR_BAR);
+    lcd_draw_text(8, 7, "Firewall", COLOR_FG, COLOR_BAR, 1);
+    lcd_draw_text(8, 36, fw->enabled ? "acceso" : "spento", COLOR_ACCENT, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "Profilo %s", firewall_preset_it(fw->preset));
+    lcd_draw_text(8, 56, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "Ingresso %lu", (unsigned long)fw->drop_inbound);
+    lcd_draw_text(8, 76, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "Regole %lu", (unsigned long)fw->drop_rule);
+    lcd_draw_text(8, 96, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "Client %lu", (unsigned long)fw->drop_client);
+    lcd_draw_text(8, 116, line, COLOR_FG, COLOR_BG, 1);
+    snprintf(line, sizeof(line), "DNS %lu", (unsigned long)fw->drop_dns);
+    lcd_draw_text(8, 136, line, COLOR_FG, COLOR_BG, 1);
+    if (firewall_alert()[0]) {
+        lcd_draw_text(8, 160, "Nuovo dispositivo", COLOR_WARN, COLOR_BG, 1);
+        lcd_draw_text(8, 176, firewall_alert(), COLOR_WARN, COLOR_BG, 1);
+        lcd_draw_text(8, 196, "KEY2 chiude avviso", COLOR_MUTED, COLOR_BG, 1);
+    }
+    lcd_draw_text(8, 220, "KEY1 pagina", COLOR_MUTED, COLOR_BG, 1);
+}
+
 static void lcd_show_page(void)
 {
     if (s_page == 1) {
         lcd_show_ip();
     } else if (s_page == 2) {
         lcd_show_ble();
+    } else if (s_page == 3) {
+        lcd_show_firewall();
     } else {
         lcd_show_status();
     }
@@ -456,19 +485,22 @@ static void ui_task(void *arg)
         static bool key1_was;
         static bool key2_was;
         if (key1 && !key1_was) {
-            s_page = (s_page + 1) % 3;
+            s_page = (s_page + 1) % 4;
         }
         if (key2 && !key2_was && s_page == 2) {
             s_cfg.ble_enabled = !s_cfg.ble_enabled;
             config_store_save(&s_cfg);
             esp_restart();
         }
+        if (key2 && !key2_was && s_page == 3) {
+            firewall_clear_alert();
+        }
         key1_was = key1;
         key2_was = key2;
         snprintf(now, sizeof(now), "%d|%s|%s|%s|%d|%d|%s|%s|%d|%s",
                  uplink_client_count(), uplink_status_it(), ble_app_status(), modem_app_status(),
                  uplink_wifi_rssi(), board_battery_percent(),
-                 uplink_online() ? "on" : "off", s_cfg.ap_ip, s_page, ble_app_passkey());
+                 uplink_online() ? "on" : "off", s_cfg.ap_ip, s_page, firewall_alert());
         if (key1 || key2 || strcmp(last, now) != 0) {
             lcd_show_page();
             strncpy(last, now, sizeof(last) - 1);
@@ -491,6 +523,7 @@ void app_main(void)
     lcd_init();
     lcd_draw_text(8, 110, "Avvio modem...", COLOR_FG, COLOR_BG, 1);
 
+    ESP_ERROR_CHECK(firewall_start(s_cfg.mod_firewall));
     ESP_ERROR_CHECK(uplink_start(&s_cfg));
     ESP_ERROR_CHECK(dns_fwd_start());
     ip_net_public_start();

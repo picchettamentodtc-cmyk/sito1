@@ -7,6 +7,7 @@
 #include "ble_app.h"
 #include "board.h"
 #include "dns_fwd.h"
+#include "firewall.h"
 #include "ip_net.h"
 #include "esp_http_server.h"
 #include "esp_log.h"
@@ -261,7 +262,7 @@ static esp_err_t send_page(httpd_req_t *req)
              "<label><input type='checkbox' name='ble_pin_on' value='1' style='width:auto' %s> Richiedi PIN di associazione</label>"
              "<label>PIN BLE a 6 cifre</label><input name='ble_pin' maxlength='6' inputmode='numeric' placeholder='Lascia vuoto per non cambiare'>"
              "<p class='muted'>Da nRF Connect: servizio FFF0. FFF1 stato, FFF2 uplink, FFF3 hotspot, FFF4 IP, FFF5 salva. Le password non si rileggono.</p>"
-             "<button type='submit'>Salva e riavvia</button></form></section>",
+             "</section>",
              ipinfo, gwinfo, dnsinfo, ip_net_public_ip(),
              s_cfg->ap_ip, s_cfg->ap_mask, s_cfg->dhcp_start, s_cfg->dhcp_end, s_cfg->lease_min,
              s_cfg->dns_mode == 0 ? " selected" : "",
@@ -276,6 +277,92 @@ static esp_err_t send_page(httpd_req_t *req)
              s_cfg->ble_pin_on ? "checked" : "");
     httpd_resp_sendstr_chunk(req, chunk);
 
+    firewall_cfg_t *fw = firewall_cfg();
+    snprintf(chunk, sizeof(chunk),
+             "<section><strong>Firewall</strong>"
+             "<p class='muted'>Modulo separato. Profilo attuale: %s. "
+             "Scarti ingresso %lu, regole %lu, client %lu, limite %lu, orario %lu, DNS %lu.</p>"
+             "<label><input type='checkbox' name='fw_en' value='1' style='width:auto' %s> Firewall attivo</label>"
+             "<label>Profilo</label><select name='fw_preset'>"
+             "<option value='0'%s>Aperto</option>"
+             "<option value='1'%s>Standard</option>"
+             "<option value='2'%s>Rigido</option></select>"
+             "<label><input type='checkbox' name='fw_in' value='1' style='width:auto' %s> Blocca connessioni in ingresso dall'uplink</label>"
+             "<label><input type='checkbox' name='fw_iso' value='1' style='width:auto' %s> Isola i client tra loro</label>"
+             "<label><input type='checkbox' name='fw_alert' value='1' style='width:auto' %s> Avvisa quando si collega un dispositivo nuovo</label>"
+             "<label><input type='checkbox' name='fw_auto' value='1' style='width:auto' %s> Blocca in automatico i dispositivi sconosciuti</label>"
+             "<p class='muted'>Limite di banda e orari per client sono disponibili. L'orario vale solo dopo la sincronizzazione NTP, quando c'e uplink. Ora: %s.</p>"
+             "<label>Blocca IP o rete</label><input name='fw_net' maxlength='15' placeholder='1.2.3.4 oppure 10.0.0.0'>"
+             "<label>Maschera</label><input name='fw_mask' maxlength='15' placeholder='255.255.255.255'>"
+             "<label>Porta destinazione, 0 per tutte</label><input name='fw_port' type='number' min='0' max='65535' value='0'>"
+             "<label>Dominio da bloccare</label><input name='fw_domain' maxlength='47' placeholder='esempio.it'>"
+             "<p class='muted'><a href='/fwlog'>Registro firewall</a>. Una regola o un dominio nuovo si aggiunge al salvataggio. I contatori si azzerano al riavvio.</p>",
+             firewall_preset_it(fw->preset),
+             (unsigned long)fw->drop_inbound, (unsigned long)fw->drop_rule, (unsigned long)fw->drop_client,
+             (unsigned long)fw->drop_rate, (unsigned long)fw->drop_sched, (unsigned long)fw->drop_dns,
+             fw->enabled ? "checked" : "",
+             fw->preset == FW_PRESET_OPEN ? " selected" : "",
+             fw->preset == FW_PRESET_STANDARD ? " selected" : "",
+             fw->preset == FW_PRESET_STRICT ? " selected" : "",
+             fw->block_inbound ? "checked" : "",
+             fw->isolation ? "checked" : "",
+             fw->alert_new ? "checked" : "",
+             fw->autoblock_unknown ? "checked" : "",
+             firewall_time_ready() ? "sincronizzata" : "non ancora sincronizzata");
+    httpd_resp_sendstr_chunk(req, chunk);
+
+    for (int i = 0; i < FW_RULE_MAX; i++) {
+        if (!fw->rules[i].used) {
+            continue;
+        }
+        char net[16], mask[16];
+        config_format_ip(fw->rules[i].net, net, sizeof(net));
+        config_format_ip(fw->rules[i].mask, mask, sizeof(mask));
+        snprintf(chunk, sizeof(chunk),
+                 "<p class='muted'>Regola %s / %s porta %u, colpi %lu "
+                 "<label><input type='checkbox' name='fw_rdel%d' value='1' style='width:auto'> elimina</label></p>",
+                 net, mask, fw->rules[i].port, (unsigned long)fw->rules[i].hits, i);
+        httpd_resp_sendstr_chunk(req, chunk);
+    }
+    for (int i = 0; i < FW_DOMAIN_MAX; i++) {
+        if (fw->domains[i][0] == '\0') {
+            continue;
+        }
+        snprintf(chunk, sizeof(chunk),
+                 "<p class='muted'>Dominio %s, colpi %lu "
+                 "<label><input type='checkbox' name='fw_ddel%d' value='1' style='width:auto'> elimina</label></p>",
+                 fw->domains[i], (unsigned long)fw->domain_hits[i], i);
+        httpd_resp_sendstr_chunk(req, chunk);
+    }
+    for (int i = 0; i < FW_CLIENT_MAX; i++) {
+        if (!fw->clients[i].used) {
+            continue;
+        }
+        char mac[18];
+        firewall_format_mac(fw->clients[i].mac, mac, sizeof(mac));
+        snprintf(chunk, sizeof(chunk),
+                 "<p><strong>%s</strong></p>"
+                 "<label><input type='checkbox' name='fw_blk%d' value='1' style='width:auto' %s> Blocca</label>"
+                 "<label><input type='checkbox' name='fw_neton%d' value='1' style='width:auto' %s> Internet</label>"
+                 "<label>Limite kbit/s, 0 illimitato</label><input name='fw_rate%d' type='number' min='0' max='20000' value='%u'>"
+                 "<label>Ora inizio 0-23, vuoto sempre</label><input name='fw_hs%d' type='number' min='0' max='23' value='%s'>"
+                 "<label>Ora fine</label><input name='fw_he%d' type='number' min='0' max='23' value='%s'>",
+                 mac, i, fw->clients[i].blocked ? "checked" : "",
+                 i, fw->clients[i].internet ? "checked" : "",
+                 i, fw->clients[i].rate_kbps,
+                 i, fw->clients[i].hour_start == 255 ? "" : "",
+                 i, fw->clients[i].hour_end == 255 ? "" : "");
+        httpd_resp_sendstr_chunk(req, chunk);
+        if (fw->clients[i].hour_start != 255) {
+            snprintf(chunk, sizeof(chunk),
+                     "<script>document.getElementsByName('fw_hs%d')[0].value='%u';"
+                     "document.getElementsByName('fw_he%d')[0].value='%u';</script>",
+                     i, fw->clients[i].hour_start, i, fw->clients[i].hour_end);
+            httpd_resp_sendstr_chunk(req, chunk);
+        }
+    }
+    httpd_resp_sendstr_chunk(req, "<button type='submit'>Salva e riavvia</button></form></section>");
+
     httpd_resp_sendstr_chunk(req,
         "<script>"
         "async function refresh(){try{const r=await fetch('/status');const j=await r.json();"
@@ -286,6 +373,8 @@ static esp_err_t send_page(httpd_req_t *req)
         "'<br>BLE: '+j.ble+'<br>Modem: '+j.modem+"
         "'<br>IP uplink: '+j.uplink_ip+'<br>Gateway: '+j.gateway+'<br>DNS: '+j.dns_server+"
         "'<br>IP pubblico: '+j.public_ip+"
+        "'<br>Firewall: '+j.fw+' ingresso '+j.drop_in+' regole '+j.drop_rule+"
+        "(j.fw_alert?'<br><span class=\"warn\">'+j.fw_alert+'</span>':'')+"
         "'<br>Internet: '+(j.online?'si':'no, configura un uplink');}catch(e){}}"
         "async function scan(){const ul=document.getElementById('reti');ul.innerHTML='<li>Ricerca...</li>';"
         "try{const r=await fetch('/scan');const j=await r.json();ul.innerHTML='';"
@@ -317,15 +406,21 @@ static esp_err_t status_get_handler(httpd_req_t *req)
 
     char ip[16], gw[16], dns[16];
     ip_net_uplink_info(ip, gw, dns, sizeof(ip));
-    char json[640];
+    char alert[80];
+    json_escape(firewall_alert(), alert, sizeof(alert));
+    firewall_cfg_t *fw = firewall_cfg();
+    char json[900];
     snprintf(json, sizeof(json),
              "{\"online\":%s,\"uplink\":\"%s\",\"kind\":\"%s\",\"rssi\":%d,\"clients\":%d,"
              "\"battery\":%d,\"ble\":\"%s\",\"modem\":\"%s\",\"dns\":\"%s\","
-             "\"uplink_ip\":\"%s\",\"gateway\":\"%s\",\"dns_server\":\"%s\",\"public_ip\":\"%s\",\"ap_ip\":\"%s\"}",
+             "\"uplink_ip\":\"%s\",\"gateway\":\"%s\",\"dns_server\":\"%s\",\"public_ip\":\"%s\",\"ap_ip\":\"%s\","
+             "\"fw\":\"%s\",\"fw_alert\":\"%s\",\"drop_in\":%lu,\"drop_rule\":%lu}",
              uplink_online() ? "true" : "false", uplink, kind, uplink_wifi_rssi(),
              uplink_client_count(), board_battery_percent(), ble, modem,
              dns_fwd_online() ? "inoltro" : "portale",
-             ip, gw, dns, ip_net_public_ip(), s_cfg->ap_ip);
+             ip, gw, dns, ip_net_public_ip(), s_cfg->ap_ip,
+             fw->enabled ? firewall_preset_it(fw->preset) : "spento", alert,
+             (unsigned long)fw->drop_inbound, (unsigned long)fw->drop_rule);
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
 }
@@ -372,7 +467,7 @@ static bool copy_if_set(const char *body, const char *key, char *dst, size_t dst
 
 static esp_err_t save_post_handler(httpd_req_t *req)
 {
-    char body[2048];
+    char body[4096];
     if (!read_body(req, body, sizeof(body))) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "modulo troppo grande");
         return ESP_FAIL;
@@ -479,6 +574,124 @@ static esp_err_t save_post_handler(httpd_req_t *req)
         strncpy(next.ble_pin, value, sizeof(next.ble_pin) - 1);
     }
 
+    firewall_cfg_t *fw = firewall_cfg();
+    char fw_en[4] = {0};
+    form_get(body, "fw_en", fw_en, sizeof(fw_en));
+    next.mod_firewall = fw_en[0] == '1';
+    fw->enabled = next.mod_firewall;
+    if (form_get(body, "fw_preset", value, sizeof(value))) {
+        int preset = atoi(value);
+        if (preset < 0 || preset > 2) {
+            preset = 1;
+        }
+        if ((fw_preset_t)preset != fw->preset) {
+            firewall_apply_preset((fw_preset_t)preset);
+        }
+    }
+    char flag[4];
+    flag[0] = 0;
+    form_get(body, "fw_in", flag, sizeof(flag));
+    fw->block_inbound = flag[0] == '1';
+    flag[0] = 0;
+    form_get(body, "fw_iso", flag, sizeof(flag));
+    fw->isolation = flag[0] == '1';
+    flag[0] = 0;
+    form_get(body, "fw_alert", flag, sizeof(flag));
+    fw->alert_new = flag[0] == '1';
+    flag[0] = 0;
+    form_get(body, "fw_auto", flag, sizeof(flag));
+    fw->autoblock_unknown = flag[0] == '1';
+    char fw_net[20] = {0};
+    char fw_mask[20] = {0};
+    char fw_port[8] = {0};
+    form_get(body, "fw_net", fw_net, sizeof(fw_net));
+    form_get(body, "fw_mask", fw_mask, sizeof(fw_mask));
+    form_get(body, "fw_port", fw_port, sizeof(fw_port));
+    uint32_t rule_net = 0, rule_mask = 0;
+    if (fw_net[0] && config_parse_ip(fw_net, &rule_net)) {
+        if (!fw_mask[0] || !config_parse_ip(fw_mask, &rule_mask)) {
+            rule_mask = 0xFFFFFFFFu;
+        }
+        for (int i = 0; i < FW_RULE_MAX; i++) {
+            if (!fw->rules[i].used) {
+                fw->rules[i].used = true;
+                fw->rules[i].net = rule_net;
+                fw->rules[i].mask = rule_mask;
+                fw->rules[i].port = (uint16_t)atoi(fw_port);
+                fw->rules[i].hits = 0;
+                break;
+            }
+        }
+    }
+    for (int i = 0; i < FW_RULE_MAX; i++) {
+        char key[12];
+        snprintf(key, sizeof(key), "fw_rdel%d", i);
+        flag[0] = 0;
+        if (form_get(body, key, flag, sizeof(flag)) && flag[0] == '1') {
+            memset(&fw->rules[i], 0, sizeof(fw->rules[i]));
+        }
+    }
+    char domain[48] = {0};
+    form_get(body, "fw_domain", domain, sizeof(domain));
+    if (domain[0]) {
+        for (int i = 0; i < FW_DOMAIN_MAX; i++) {
+            if (fw->domains[i][0] == '\0') {
+                strncpy(fw->domains[i], domain, sizeof(fw->domains[i]) - 1);
+                fw->domain_hits[i] = 0;
+                break;
+            }
+        }
+    }
+    for (int i = 0; i < FW_DOMAIN_MAX; i++) {
+        char key[12];
+        snprintf(key, sizeof(key), "fw_ddel%d", i);
+        flag[0] = 0;
+        if (form_get(body, key, flag, sizeof(flag)) && flag[0] == '1') {
+            fw->domains[i][0] = '\0';
+            fw->domain_hits[i] = 0;
+        }
+    }
+    for (int i = 0; i < FW_CLIENT_MAX; i++) {
+        if (!fw->clients[i].used) {
+            continue;
+        }
+        char key[12];
+        snprintf(key, sizeof(key), "fw_blk%d", i);
+        flag[0] = 0;
+        form_get(body, key, flag, sizeof(flag));
+        fw->clients[i].blocked = flag[0] == '1';
+        snprintf(key, sizeof(key), "fw_neton%d", i);
+        flag[0] = 0;
+        form_get(body, key, flag, sizeof(flag));
+        fw->clients[i].internet = flag[0] == '1';
+        snprintf(key, sizeof(key), "fw_rate%d", i);
+        if (form_get(body, key, value, sizeof(value))) {
+            int rate = atoi(value);
+            if (rate < 0) {
+                rate = 0;
+            }
+            if (rate > 20000) {
+                rate = 20000;
+            }
+            fw->clients[i].rate_kbps = (uint16_t)rate;
+        }
+        snprintf(key, sizeof(key), "fw_hs%d", i);
+        if (form_get(body, key, value, sizeof(value)) && value[0]) {
+            int hour = atoi(value);
+            fw->clients[i].hour_start = (hour >= 0 && hour <= 23) ? (uint8_t)hour : 255;
+        } else {
+            fw->clients[i].hour_start = 255;
+        }
+        snprintf(key, sizeof(key), "fw_he%d", i);
+        if (form_get(body, key, value, sizeof(value)) && value[0]) {
+            int hour = atoi(value);
+            fw->clients[i].hour_end = (hour >= 0 && hour <= 23) ? (uint8_t)hour : 255;
+        } else {
+            fw->clients[i].hour_end = 255;
+        }
+    }
+    firewall_save();
+
     if (form_get(body, "apn", value, sizeof(value)) && value[0] != '\0') {
         strncpy(next.apn, value, sizeof(next.apn) - 1);
     }
@@ -528,6 +741,21 @@ static esp_err_t captive_ok_or_portal(httpd_req_t *req, const char *online_type,
     return httpd_resp_send(req, NULL, 0);
 }
 
+static esp_err_t fwlog_get_handler(httpd_req_t *req)
+{
+    char log[1200];
+    firewall_log_copy(log, sizeof(log));
+    httpd_resp_set_type(req, "text/html; charset=utf-8");
+    httpd_resp_sendstr_chunk(req,
+                             "<!DOCTYPE html><html lang='it'><head><meta charset='utf-8'>"
+                             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+                             "<title>Registro firewall</title></head><body style='font-family:sans-serif;background:#101418;color:#eef;padding:16px'>"
+                             "<h1>Registro firewall</h1><pre>");
+    httpd_resp_sendstr_chunk(req, log[0] ? log : "Nessun evento.\n");
+    httpd_resp_sendstr_chunk(req, "</pre><p><a href='/'>Torna alla configurazione</a></p></body></html>");
+    return httpd_resp_sendstr_chunk(req, NULL);
+}
+
 static esp_err_t generate_204_handler(httpd_req_t *req)
 {
     if (uplink_online()) {
@@ -572,7 +800,7 @@ esp_err_t web_ui_start(app_config_t *cfg)
     s_cfg = cfg;
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
     config.stack_size = 8192;
-    config.max_uri_handlers = 16;
+    config.max_uri_handlers = 18;
     config.lru_purge_enable = true;
     httpd_handle_t server = NULL;
     if (httpd_start(&server, &config) != ESP_OK) {
@@ -584,6 +812,7 @@ esp_err_t web_ui_start(app_config_t *cfg)
         {.uri = "/status", .method = HTTP_GET, .handler = status_get_handler},
         {.uri = "/scan", .method = HTTP_GET, .handler = scan_get_handler},
         {.uri = "/save", .method = HTTP_POST, .handler = save_post_handler},
+        {.uri = "/fwlog", .method = HTTP_GET, .handler = fwlog_get_handler},
         {.uri = "/generate_204", .method = HTTP_GET, .handler = generate_204_handler},
         {.uri = "/gen_204", .method = HTTP_GET, .handler = generate_204_handler},
         {.uri = "/hotspot-detect.html", .method = HTTP_GET, .handler = hotspot_handler},
