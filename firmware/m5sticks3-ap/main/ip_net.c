@@ -8,6 +8,7 @@
 #include "esp_netif.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "firewall.h"
 #include "lwip/inet.h"
 #include "lwip/sockets.h"
 #include "uplink.h"
@@ -226,6 +227,7 @@ static void dhcp_task(void *arg)
         if (offer == 0) {
             continue;
         }
+        firewall_set_client_ip(rx + 28, offer);
         dhcp_reply(sock, rx, len, type == 1 ? 2 : 5, offer, &from);
     }
 }

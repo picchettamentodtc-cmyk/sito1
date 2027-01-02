@@ -7,6 +7,7 @@ idf_component_register(
         "uplink.c"
         "dns_fwd.c"
         "ip_net.c"
+        "firewall.c"
         "web_ui.c"
     INCLUDE_DIRS "."
     PRIV_REQUIRES
